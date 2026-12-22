@@ -1,10 +1,22 @@
-import { ru } from "@/lib/i18n/ru";
+import { redirect } from "next/navigation";
+import { createClient } from "@/lib/supabase/server";
+import { roleHomePath, type UserRole } from "@/lib/supabase/middleware";
 
-export default function HomePage() {
-  return (
-    <main className="mx-auto flex min-h-screen max-w-2xl flex-col items-center justify-center px-4 text-center">
-      <h1 className="text-3xl font-bold tracking-tight">{ru.appName}</h1>
-      <p className="mt-3 text-slate-600">{ru.tagline}</p>
-    </main>
-  );
+export default async function HomePage() {
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  if (!user) {
+    redirect("/login");
+  }
+
+  const { data: profile } = await supabase
+    .from("profiles")
+    .select("role")
+    .eq("id", user.id)
+    .single();
+
+  redirect(roleHomePath((profile?.role as UserRole) ?? "student"));
 }
