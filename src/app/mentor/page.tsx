@@ -45,9 +45,26 @@ export default async function MentorPage() {
         </div>
       </header>
 
-      <p className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-700">
-        {ru.mentor.stubText}
-      </p>
+      <div className="grid gap-4 sm:grid-cols-2">
+        <Link
+          href="/mentor/questions"
+          className="rounded-xl border border-slate-200 bg-white p-5 transition hover:border-slate-400 hover:bg-slate-50"
+        >
+          <h2 className="text-base font-semibold text-slate-900">
+            {ru.mentor.questionsCardTitle}
+          </h2>
+          <p className="mt-1 text-sm text-slate-600">{ru.mentor.questionsCardDesc}</p>
+        </Link>
+        <Link
+          href="/mentor/mocks"
+          className="rounded-xl border border-slate-200 bg-white p-5 transition hover:border-slate-400 hover:bg-slate-50"
+        >
+          <h2 className="text-base font-semibold text-slate-900">
+            {ru.mentor.mocksCardTitle}
+          </h2>
+          <p className="mt-1 text-sm text-slate-600">{ru.mentor.mocksCardDesc}</p>
+        </Link>
+      </div>
     </main>
   );
 }
