@@ -51,7 +51,7 @@ export default async function MentorQuestionsPage({ searchParams }: QuestionsPag
     <main className="mx-auto max-w-5xl space-y-6 px-4 py-8">
       <header className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-4">
         <div className="space-y-1">
-          <div className="flex items-center gap-3 text-sm text-slate-600">
+          <div className="flex flex-wrap items-center gap-3 text-sm text-slate-600">
             <Link href="/mentor" className="underline hover:text-slate-900">
               {ru.nav.mentorPanel}
             </Link>
@@ -83,7 +83,7 @@ export default async function MentorQuestionsPage({ searchParams }: QuestionsPag
         <select
           name="subject"
           defaultValue={subject}
-          className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
+          className="w-full min-w-0 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
         >
           <option value="">{ru.questions.filterAllSubjects}</option>
           <option value="math">{ru.subjects.math}</option>
@@ -95,13 +95,13 @@ export default async function MentorQuestionsPage({ searchParams }: QuestionsPag
           name="topic"
           defaultValue={topic}
           placeholder={ru.questions.filterTopicPlaceholder}
-          className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
+          className="w-full min-w-0 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
         />
 
         <select
           name="difficulty"
           defaultValue={difficulty}
-          className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
+          className="w-full min-w-0 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
         >
           <option value="">{ru.questions.filterAllDifficulties}</option>
           <option value="easy">{ru.difficulty.easy}</option>
@@ -112,13 +112,13 @@ export default async function MentorQuestionsPage({ searchParams }: QuestionsPag
         <select
           name="mine"
           defaultValue={mineOnly ? "1" : ""}
-          className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
+          className="w-full min-w-0 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
         >
           <option value="">{ru.questions.filterScopeAll}</option>
           <option value="1">{ru.questions.filterScopeMine}</option>
         </select>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <button
             type="submit"
             className="flex-1 rounded-lg bg-slate-900 px-3 py-2 text-sm font-medium text-white hover:bg-slate-800"
@@ -154,7 +154,7 @@ export default async function MentorQuestionsPage({ searchParams }: QuestionsPag
                     <span className="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 font-medium text-slate-700">
                       {ru.subjects[q.subject]}
                     </span>
-                    <span className="rounded-full border border-slate-200 px-2.5 py-0.5 text-slate-600">
+                    <span className="max-w-full break-words rounded-full border border-slate-200 px-2.5 py-0.5 text-slate-600">
                       {q.topic}
                     </span>
                     <span className="rounded-full border border-slate-200 px-2.5 py-0.5 text-slate-600">

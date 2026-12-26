@@ -51,12 +51,20 @@ export async function saveQuestion(
     return { error: ru.errors.generic };
   }
 
+  const rawImageUrl = payload.image_url?.trim() || null;
+  const bucketPrefix = process.env.NEXT_PUBLIC_SUPABASE_URL
+    ? `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/question-images/`
+    : "";
+  if (rawImageUrl && (!bucketPrefix || !rawImageUrl.startsWith(bucketPrefix))) {
+    return { error: ru.errors.imageInvalidType };
+  }
+
   const questionData = {
     subject: payload.subject,
     topic,
     difficulty: payload.difficulty,
     prompt_en,
-    image_url: payload.image_url?.trim() || null,
+    image_url: rawImageUrl,
     option_a,
     option_b,
     option_c,
@@ -174,12 +182,16 @@ export async function duplicateQuestion(formData: FormData): Promise<void> {
   if (insertErr || !copied) return;
 
   if (answer) {
-    await supabase.from("question_answers").insert({
+    const { error: copyAnswerErr } = await supabase.from("question_answers").insert({
       question_id: copied.id,
       correct_option: answer.correct_option,
       explanation_en: answer.explanation_en ?? "",
       explanation_image_url: answer.explanation_image_url ?? null,
     });
+    if (copyAnswerErr) {
+      await supabase.from("questions").delete().eq("id", copied.id);
+      return;
+    }
   }
 
   revalidatePath("/mentor/questions");

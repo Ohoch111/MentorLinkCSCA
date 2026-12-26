@@ -41,6 +41,7 @@ function renderLatex(latex: string, displayMode: boolean): string {
     displayMode,
     throwOnError: false,
     strict: false,
+    trust: false,
   });
 }
 
@@ -59,7 +60,7 @@ export function MathText({ text, className = "" }: MathTextProps) {
           return (
             <span
               key={i}
-              className="my-2 block max-w-full overflow-x-auto py-1"
+              className="my-2 block max-w-full overflow-x-auto overflow-y-hidden py-1"
               dangerouslySetInnerHTML={{ __html: renderLatex(seg.value, true) }}
             />
           );
@@ -67,7 +68,7 @@ export function MathText({ text, className = "" }: MathTextProps) {
         return (
           <span
             key={i}
-            className="inline-block max-w-full overflow-x-auto align-middle"
+            className="inline-block max-w-full overflow-x-auto overflow-y-hidden align-middle"
             dangerouslySetInnerHTML={{ __html: renderLatex(seg.value, false) }}
           />
         );

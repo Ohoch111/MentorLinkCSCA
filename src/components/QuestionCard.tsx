@@ -52,7 +52,7 @@ export function QuestionCard({
           {ru.subjects[subject]}
         </span>
         {topic && (
-          <span className="rounded-full border border-slate-200 bg-white px-2.5 py-0.5 text-slate-600">
+          <span className="max-w-full break-words rounded-full border border-slate-200 bg-white px-2.5 py-0.5 text-slate-600">
             {topic}
           </span>
         )}

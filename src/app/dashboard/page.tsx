@@ -60,13 +60,16 @@ export default async function DashboardPage() {
   return (
     <main className="mx-auto max-w-3xl space-y-6 px-4 py-8">
       <header className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-4">
-        <div>
+        <div className="min-w-0">
           <h1 className="text-2xl font-bold tracking-tight">{ru.dashboard.title}</h1>
-          <p className="text-sm text-slate-600">
+          <p className="break-words text-sm text-slate-600">
             {ru.dashboard.signedInAs}: {profile?.email ?? user.email} ({ru.roles[role]})
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-3 text-sm">
+          <Link href="/progress" className="text-slate-700 underline hover:text-slate-900">
+            {ru.nav.progress}
+          </Link>
           <Link href="/join" className="text-slate-700 underline hover:text-slate-900">
             {ru.nav.joinGroup}
           </Link>
@@ -113,7 +116,7 @@ export default async function DashboardPage() {
                 >
                   <div className="min-w-0 space-y-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <h3 className="text-base font-semibold text-slate-900">
+                      <h3 className="break-words text-base font-semibold text-slate-900">
                         {mock.title}
                       </h3>
                       {active && (
@@ -150,7 +153,7 @@ export default async function DashboardPage() {
                     ) : finished ? (
                       <>
                         <Link
-                          href={`/mocks/${mock.id}?review=${finished.id}`}
+                          href={`/attempts/${finished.id}`}
                           className="inline-flex min-h-11 items-center rounded-lg border border-slate-300 px-4 py-2 text-slate-800 hover:bg-slate-50"
                         >
                           {ru.buttons.review}

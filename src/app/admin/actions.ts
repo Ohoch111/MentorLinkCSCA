@@ -63,7 +63,16 @@ export async function updateUserRole(formData: FormData) {
   if (!userId || (role !== "student" && role !== "mentor")) return;
 
   const { supabase } = await requireOwner();
-  await supabase.from("profiles").update({ role }).eq("id", userId);
+  const { error: roleErr } = await supabase
+    .from("profiles")
+    .update({ role })
+    .eq("id", userId);
+  if (!roleErr) {
+    await supabase
+      .from("group_members")
+      .update({ member_role: role })
+      .eq("user_id", userId);
+  }
   revalidatePath("/admin");
 }
 

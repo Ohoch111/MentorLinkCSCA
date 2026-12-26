@@ -196,14 +196,18 @@ export function ExamRunner({
     let failed = false;
 
     for (const [questionId, option] of entries) {
-      const { error: rpcErr } = await supabase.rpc("save_answer", {
+      const { data: saveRes, error: rpcErr } = await supabase.rpc("save_answer", {
         p_attempt_id: attemptId,
         p_question_id: questionId,
         p_option: option,
       });
-      if (!rpcErr) {
+      if (!rpcErr && saveRes?.ok === true) {
         delete remaining[questionId];
-      } else if (rpcErr.message.includes("TIME_EXPIRED")) {
+      } else if (
+        rpcErr?.message.includes("TIME_EXPIRED") ||
+        saveRes?.error === "TIME_EXPIRED" ||
+        saveRes?.error === "ATTEMPT_CLOSED"
+      ) {
         writeQueue(attemptId, {});
         await loadReview(attemptId);
         return;
@@ -236,20 +240,24 @@ export function ExamRunner({
 
     try {
       const supabase = createClient();
-      const { error: rpcErr } = await supabase.rpc("save_answer", {
+      const { data: saveRes, error: rpcErr } = await supabase.rpc("save_answer", {
         p_attempt_id: attempt.id,
         p_question_id: questionId,
         p_option: option,
       });
 
-      if (!rpcErr) {
+      if (!rpcErr && saveRes?.ok === true) {
         const nextQueue = readQueue(attempt.id);
         if (nextQueue[questionId] === option) {
           delete nextQueue[questionId];
           writeQueue(attempt.id, nextQueue);
         }
         setSaveStatus(Object.keys(nextQueue).length > 0 ? "offline" : "saved");
-      } else if (rpcErr.message.includes("TIME_EXPIRED")) {
+      } else if (
+        rpcErr?.message.includes("TIME_EXPIRED") ||
+        saveRes?.error === "TIME_EXPIRED" ||
+        saveRes?.error === "ATTEMPT_CLOSED"
+      ) {
         writeQueue(attempt.id, {});
         await loadReview(attempt.id);
       } else {
@@ -296,7 +304,7 @@ export function ExamRunner({
         <p className="rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">
           {error}
         </p>
-        <div className="flex justify-center gap-3">
+        <div className="flex flex-wrap justify-center gap-3">
           <button
             type="button"
             onClick={() => void startOrResume()}
@@ -319,9 +327,9 @@ export function ExamRunner({
   if (review) {
     return (
       <main className="mx-auto max-w-3xl space-y-6 px-4 py-6">
-        <section className="space-y-3 rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+        <section className="space-y-3 rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h1 className="text-xl font-bold tracking-tight text-slate-900">
+            <h1 className="min-w-0 break-words text-xl font-bold tracking-tight text-slate-900">
               {mockTitle}
             </h1>
             <span
@@ -336,19 +344,19 @@ export function ExamRunner({
           </div>
 
           <div className="grid grid-cols-3 gap-2 text-center">
-            <div className="rounded-lg bg-slate-50 p-3">
-              <p className="text-2xl font-bold text-slate-900">
+            <div className="min-w-0 rounded-lg bg-slate-50 p-2.5 sm:p-3">
+              <p className="text-lg font-bold text-slate-900 sm:text-2xl">
                 {review.attempt.score ?? 0}%
               </p>
               <p className="text-[11px] text-slate-500">{ru.approxScoreLabel}</p>
             </div>
-            <div className="rounded-lg bg-slate-50 p-3">
-              <p className="text-2xl font-bold text-slate-900">
+            <div className="min-w-0 rounded-lg bg-slate-50 p-2.5 sm:p-3">
+              <p className="text-lg font-bold text-slate-900 sm:text-2xl">
                 {review.attempt.correct_count ?? 0}/{review.attempt.total_questions}
               </p>
               <p className="text-[11px] text-slate-500">{ru.exam.correctLabel}</p>
             </div>
-            <div className="rounded-lg bg-slate-50 p-3">
+            <div className="min-w-0 rounded-lg bg-slate-50 p-2.5 sm:p-3">
               <p className="text-sm font-semibold text-slate-900">
                 {formatDuration(review.attempt.time_spent_sec)}
               </p>

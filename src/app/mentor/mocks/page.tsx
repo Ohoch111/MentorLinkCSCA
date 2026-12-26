@@ -29,7 +29,7 @@ export default async function MentorMocksPage({
     <main className="mx-auto max-w-5xl space-y-6 px-4 py-8">
       <header className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-4">
         <div className="space-y-1">
-          <div className="flex items-center gap-3 text-sm text-slate-600">
+          <div className="flex flex-wrap items-center gap-3 text-sm text-slate-600">
             <Link href="/mentor" className="underline hover:text-slate-900">
               {ru.nav.mentorPanel}
             </Link>
@@ -69,9 +69,9 @@ export default async function MentorMocksPage({
                 key={mock.id}
                 className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-white p-4 sm:flex-row sm:items-center sm:justify-between"
               >
-                <div className="space-y-1">
+                <div className="min-w-0 space-y-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    <h2 className="text-base font-semibold text-slate-900">
+                    <h2 className="break-words text-base font-semibold text-slate-900">
                       {mock.title}
                     </h2>
                     <span

@@ -48,7 +48,7 @@ export default async function MockExamPage({
     const { data: reviewData } = await supabase.rpc("get_attempt_review", {
       p_attempt_id: reviewAttemptId,
     });
-    if (reviewData) {
+    if (reviewData && (reviewData as ReviewPayload).attempt?.mock_id === id) {
       initialReview = reviewData as ReviewPayload;
     }
   }
