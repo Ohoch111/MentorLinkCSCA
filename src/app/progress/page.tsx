@@ -17,6 +17,7 @@ interface FinishedAttemptRow {
   correct_count: number | null;
   score: number | null;
   mocks: { title: string; subject: SubjectType } | null;
+  attempt_answers: AnswerWithQuestionRow[];
 }
 
 interface AnswerWithQuestionRow {
@@ -41,26 +42,15 @@ export default async function ProgressPage() {
   const { data: attemptsRaw } = await supabase
     .from("attempts")
     .select(
-      "id, mock_id, status, started_at, submitted_at, time_spent_sec, total_questions, correct_count, score, mocks(title, subject)"
+      "id, mock_id, status, started_at, submitted_at, time_spent_sec, total_questions, correct_count, score, mocks(title, subject), attempt_answers(attempt_id, question_id, selected_option, is_correct, correct_option_snapshot, topic_snapshot, questions(prompt_en, subject))"
     )
     .eq("user_id", user.id)
     .in("status", ["submitted", "expired"])
     .order("submitted_at", { ascending: false });
 
   const attempts = (attemptsRaw ?? []) as unknown as FinishedAttemptRow[];
-  const attemptIds = attempts.map((a) => a.id);
   const attemptMap = new Map(attempts.map((a) => [a.id, a]));
-
-  let answers: AnswerWithQuestionRow[] = [];
-  if (attemptIds.length > 0) {
-    const { data: answersRaw } = await supabase
-      .from("attempt_answers")
-      .select(
-        "attempt_id, question_id, selected_option, is_correct, correct_option_snapshot, topic_snapshot, questions(prompt_en, subject)"
-      )
-      .in("attempt_id", attemptIds);
-    answers = (answersRaw ?? []) as unknown as AnswerWithQuestionRow[];
-  }
+  const answers = attempts.flatMap((a) => a.attempt_answers ?? []);
 
   const topicStats = aggregateTopics(answers);
 

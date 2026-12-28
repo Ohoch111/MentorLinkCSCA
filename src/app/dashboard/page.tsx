@@ -20,26 +20,26 @@ export default async function DashboardPage() {
   } = await supabase.auth.getUser();
   if (!user) redirect("/login");
 
-  const { data: profile } = await supabase
-    .from("profiles")
-    .select("email, role")
-    .eq("id", user.id)
-    .single();
+  const [{ data: profile }, { data: mocksData }, { data: attemptsData }] =
+    await Promise.all([
+      supabase
+        .from("profiles")
+        .select("email, role")
+        .eq("id", user.id)
+        .single(),
+      supabase
+        .from("mocks")
+        .select("id, title, subject, duration_minutes, question_count, is_published, author_id, created_at")
+        .eq("is_published", true)
+        .order("created_at", { ascending: false }),
+      supabase
+        .from("attempts")
+        .select("id, mock_id, status, score, started_at, expires_at")
+        .eq("user_id", user.id)
+        .order("started_at", { ascending: false }),
+    ]);
 
   const role = (profile?.role ?? "student") as keyof typeof ru.roles;
-
-  const [{ data: mocksData }, { data: attemptsData }] = await Promise.all([
-    supabase
-      .from("mocks")
-      .select("id, title, subject, duration_minutes, question_count, is_published, author_id, created_at")
-      .eq("is_published", true)
-      .order("created_at", { ascending: false }),
-    supabase
-      .from("attempts")
-      .select("id, mock_id, status, score, started_at, expires_at")
-      .eq("user_id", user.id)
-      .order("started_at", { ascending: false }),
-  ]);
 
   const mocks = (mocksData ?? []) as MockRow[];
   const attempts = (attemptsData ?? []) as AttemptSummary[];

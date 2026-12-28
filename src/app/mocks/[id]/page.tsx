@@ -23,18 +23,28 @@ export default async function MockExamPage({
   const { id } = await params;
   const { review: reviewAttemptId } = await searchParams;
 
-  const { data: profile } = await supabase
-    .from("profiles")
-    .select("role")
-    .eq("id", user.id)
-    .single();
-  const role = profile?.role ?? "student";
+  // Strictly select public question fields only (never question_answers)
+  const [{ data: profile }, { data: mockData }, { data: linksData }, reviewRes] =
+    await Promise.all([
+      supabase.from("profiles").select("role").eq("id", user.id).single(),
+      supabase
+        .from("mocks")
+        .select("id, title, subject, duration_minutes, question_count, is_published, author_id, created_at")
+        .eq("id", id)
+        .single(),
+      supabase
+        .from("mock_questions")
+        .select(
+          "position, questions(id, subject, topic, difficulty, prompt_en, image_url, option_a, option_b, option_c, option_d)"
+        )
+        .eq("mock_id", id)
+        .order("position", { ascending: true }),
+      reviewAttemptId
+        ? supabase.rpc("get_attempt_review", { p_attempt_id: reviewAttemptId })
+        : Promise.resolve({ data: null }),
+    ]);
 
-  const { data: mockData } = await supabase
-    .from("mocks")
-    .select("id, title, subject, duration_minutes, question_count, is_published, author_id, created_at")
-    .eq("id", id)
-    .single();
+  const role = profile?.role ?? "student";
 
   if (!mockData) notFound();
   const mock = mockData as MockRow;
@@ -44,23 +54,12 @@ export default async function MockExamPage({
   }
 
   let initialReview: ReviewPayload | null = null;
-  if (reviewAttemptId) {
-    const { data: reviewData } = await supabase.rpc("get_attempt_review", {
-      p_attempt_id: reviewAttemptId,
-    });
-    if (reviewData && (reviewData as ReviewPayload).attempt?.mock_id === id) {
-      initialReview = reviewData as ReviewPayload;
-    }
+  if (
+    reviewRes.data &&
+    (reviewRes.data as ReviewPayload).attempt?.mock_id === id
+  ) {
+    initialReview = reviewRes.data as ReviewPayload;
   }
-
-  // Strictly select public question fields only (never question_answers)
-  const { data: linksData } = await supabase
-    .from("mock_questions")
-    .select(
-      "position, questions(id, subject, topic, difficulty, prompt_en, image_url, option_a, option_b, option_c, option_d)"
-    )
-    .eq("mock_id", id)
-    .order("position", { ascending: true });
 
   const questions: ExamQuestion[] = (linksData ?? [])
     .map((row) => {

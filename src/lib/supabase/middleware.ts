@@ -51,24 +51,16 @@ export async function updateSession(request: NextRequest) {
     return NextResponse.redirect(new URL("/login", request.url));
   }
 
-  const { data: profile } = await supabase
-    .from("profiles")
-    .select("role")
-    .eq("id", user.id)
-    .single();
-
-  const role: UserRole = (profile?.role as UserRole) ?? "student";
-
+  // Only fetch role for root/login redirects; protected pages enforce role checks themselves.
   if (pathname === "/" || isAuthPage) {
-    return NextResponse.redirect(new URL(roleHomePath(role), request.url));
-  }
+    const { data: profile } = await supabase
+      .from("profiles")
+      .select("role")
+      .eq("id", user.id)
+      .single();
 
-  if (pathname.startsWith("/admin") && role !== "owner") {
+    const role: UserRole = (profile?.role as UserRole) ?? "student";
     return NextResponse.redirect(new URL(roleHomePath(role), request.url));
-  }
-
-  if (pathname.startsWith("/mentor") && role === "student") {
-    return NextResponse.redirect(new URL("/dashboard", request.url));
   }
 
   return response;
