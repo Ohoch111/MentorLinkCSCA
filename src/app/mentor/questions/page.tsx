@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { MathText } from "@/components/MathText";
 import { ru } from "@/lib/i18n/ru";
 import { requireMentor, type QuestionRow } from "@/lib/mentor";
+import { MATH_TOPIC_GROUPS, MATH_TOPICS } from "@/lib/mentor-types";
 import { deleteQuestion, duplicateQuestion } from "./actions";
 
 interface QuestionsPageProps {
@@ -90,13 +91,25 @@ export default async function MentorQuestionsPage({ searchParams }: QuestionsPag
           <option value="physics">{ru.subjects.physics}</option>
         </select>
 
-        <input
-          type="text"
+        <select
           name="topic"
           defaultValue={topic}
-          placeholder={ru.questions.filterTopicPlaceholder}
           className="w-full min-w-0 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
-        />
+        >
+          <option value="">{ru.questions.filterAllTopics}</option>
+          {topic && !MATH_TOPICS.includes(topic) && (
+            <option value={topic}>{topic}</option>
+          )}
+          {MATH_TOPIC_GROUPS.map((group) => (
+            <optgroup key={group.label} label={group.label}>
+              {group.topics.map((t) => (
+                <option key={t} value={t}>
+                  {t}
+                </option>
+              ))}
+            </optgroup>
+          ))}
+        </select>
 
         <select
           name="difficulty"

@@ -4,6 +4,40 @@ export type OptionKey = "A" | "B" | "C" | "D";
 
 export const OPTION_KEYS: OptionKey[] = ["A", "B", "C", "D"];
 
+export interface TopicGroup {
+  label: string;
+  topics: readonly string[];
+}
+
+export const MATH_TOPIC_GROUPS: readonly TopicGroup[] = [
+  {
+    label: "Functions",
+    topics: ["Elementary Functions", "Sequences", "Functions", "Calculus"],
+  },
+  {
+    label: "Geometry & Algebra",
+    topics: [
+      "Analytic Geometry",
+      "Vectors",
+      "Complex Numbers",
+      "Solid Geometry",
+      "Space Coordinate System",
+    ],
+  },
+  {
+    label: "Sets & Inequalities",
+    topics: ["Inequalities", "Sets"],
+  },
+  {
+    label: "Probability & Statistics",
+    topics: ["Probability & Statistics"],
+  },
+];
+
+export const MATH_TOPICS: readonly string[] = MATH_TOPIC_GROUPS.flatMap(
+  (group) => group.topics
+);
+
 export interface QuestionRow {
   id: string;
   subject: SubjectType;

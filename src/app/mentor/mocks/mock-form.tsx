@@ -6,6 +6,7 @@ import Link from "next/link";
 import { MathText } from "@/components/MathText";
 import { ru } from "@/lib/i18n/ru";
 import type { DifficultyType, SubjectType } from "@/lib/mentor";
+import { MATH_TOPIC_GROUPS } from "@/lib/mentor-types";
 import { saveMock } from "./actions";
 
 export interface SelectableQuestion {
@@ -41,6 +42,7 @@ export function MockForm({ questions, initial }: MockFormProps) {
 
   const [search, setSearch] = useState("");
   const [filterSubject, setFilterSubject] = useState<"" | SubjectType>("");
+  const [filterTopic, setFilterTopic] = useState("");
   const [filterDifficulty, setFilterDifficulty] = useState<"" | DifficultyType>("");
 
   const [saving, setSaving] = useState(false);
@@ -56,6 +58,7 @@ export function MockForm({ questions, initial }: MockFormProps) {
     const q = search.trim().toLowerCase();
     return questions.filter((item) => {
       if (filterSubject && item.subject !== filterSubject) return false;
+      if (filterTopic && item.topic !== filterTopic) return false;
       if (filterDifficulty && item.difficulty !== filterDifficulty) return false;
       if (
         q &&
@@ -66,7 +69,7 @@ export function MockForm({ questions, initial }: MockFormProps) {
       }
       return true;
     });
-  }, [questions, search, filterSubject, filterDifficulty]);
+  }, [questions, search, filterSubject, filterTopic, filterDifficulty]);
 
   function toggleQuestion(id: string) {
     setSelectedIds((prev) =>
@@ -233,7 +236,7 @@ export function MockForm({ questions, initial }: MockFormProps) {
           </span>
         </div>
 
-        <div className="grid gap-2 sm:grid-cols-3">
+        <div className="grid gap-2 sm:grid-cols-4">
           <input
             type="text"
             value={search}
@@ -243,12 +246,33 @@ export function MockForm({ questions, initial }: MockFormProps) {
           />
           <select
             value={filterSubject}
-            onChange={(e) => setFilterSubject(e.target.value as "" | SubjectType)}
+            onChange={(e) => {
+              const next = e.target.value as "" | SubjectType;
+              setFilterSubject(next);
+              if (next === "physics") setFilterTopic("");
+            }}
             className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
           >
             <option value="">{ru.questions.filterAllSubjects}</option>
             <option value="math">{ru.subjects.math}</option>
             <option value="physics">{ru.subjects.physics}</option>
+          </select>
+          <select
+            value={filterTopic}
+            onChange={(e) => setFilterTopic(e.target.value)}
+            disabled={filterSubject === "physics"}
+            className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm disabled:opacity-50"
+          >
+            <option value="">{ru.questions.filterAllTopics}</option>
+            {MATH_TOPIC_GROUPS.map((group) => (
+              <optgroup key={group.label} label={group.label}>
+                {group.topics.map((t) => (
+                  <option key={t} value={t}>
+                    {t}
+                  </option>
+                ))}
+              </optgroup>
+            ))}
           </select>
           <select
             value={filterDifficulty}

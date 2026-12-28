@@ -7,6 +7,8 @@ import { createClient } from "@/lib/supabase/client";
 import { QuestionCard } from "@/components/QuestionCard";
 import { ru } from "@/lib/i18n/ru";
 import {
+  MATH_TOPIC_GROUPS,
+  MATH_TOPICS,
   OPTION_KEYS,
   type DifficultyType,
   type OptionKey,
@@ -171,7 +173,13 @@ export function QuestionForm({ initial, userId }: QuestionFormProps) {
             <span className="font-medium text-slate-700">{ru.questions.subjectLabel}</span>
             <select
               value={subject}
-              onChange={(e) => setSubject(e.target.value as SubjectType)}
+              onChange={(e) => {
+                const next = e.target.value as SubjectType;
+                setSubject(next);
+                if (next === "math" && topic && !MATH_TOPICS.includes(topic)) {
+                  setTopic("");
+                }
+              }}
               className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2"
             >
               <option value="math">{ru.subjects.math}</option>
@@ -195,14 +203,37 @@ export function QuestionForm({ initial, userId }: QuestionFormProps) {
 
         <label className="block space-y-1 text-sm">
           <span className="font-medium text-slate-700">{ru.questions.topicLabel}</span>
-          <input
-            type="text"
-            required
-            value={topic}
-            onChange={(e) => setTopic(e.target.value)}
-            placeholder={ru.questions.topicPlaceholder}
-            className="w-full rounded-lg border border-slate-300 px-3 py-2"
-          />
+          {subject === "math" ? (
+            <select
+              required
+              value={topic}
+              onChange={(e) => setTopic(e.target.value)}
+              className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2"
+            >
+              <option value="">{ru.questions.topicSelectPlaceholder}</option>
+              {topic && !MATH_TOPICS.includes(topic) && (
+                <option value={topic}>{topic}</option>
+              )}
+              {MATH_TOPIC_GROUPS.map((group) => (
+                <optgroup key={group.label} label={group.label}>
+                  {group.topics.map((t) => (
+                    <option key={t} value={t}>
+                      {t}
+                    </option>
+                  ))}
+                </optgroup>
+              ))}
+            </select>
+          ) : (
+            <input
+              type="text"
+              required
+              value={topic}
+              onChange={(e) => setTopic(e.target.value)}
+              placeholder={ru.questions.topicPlaceholder}
+              className="w-full rounded-lg border border-slate-300 px-3 py-2"
+            />
+          )}
         </label>
 
         <label className="block space-y-1 text-sm">
