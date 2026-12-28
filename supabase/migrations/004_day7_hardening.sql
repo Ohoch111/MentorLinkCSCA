@@ -24,6 +24,22 @@ end;
 $$;
 
 -- 3. Restrict mentor group_members visibility strictly to groups where they are a mentor
+create or replace function public.is_mentor_of_group(p_group_id uuid)
+returns boolean
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select exists (
+    select 1
+    from public.group_members gm
+    where gm.group_id = p_group_id
+      and gm.user_id = auth.uid()
+      and gm.member_role = 'mentor'
+  );
+$$;
+
 drop policy if exists group_members_select on public.group_members;
 create policy group_members_select on public.group_members
   for select to authenticated
@@ -32,13 +48,7 @@ create policy group_members_select on public.group_members
     or user_id = auth.uid()
     or (
       public.current_user_role() = 'mentor'
-      and exists (
-        select 1
-        from public.group_members m
-        where m.group_id = group_members.group_id
-          and m.user_id = auth.uid()
-          and m.member_role = 'mentor'
-      )
+      and public.is_mentor_of_group(group_id)
     )
   );
 
