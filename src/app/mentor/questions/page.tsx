@@ -3,8 +3,8 @@ import { redirect } from "next/navigation";
 import { MathText } from "@/components/MathText";
 import { ru } from "@/lib/i18n/ru";
 import { requireMentor, type QuestionRow } from "@/lib/mentor";
-import { getTopicGroupsForSubject, getTopicsForSubject } from "@/lib/mentor-types";
 import { deleteQuestion, duplicateQuestion } from "./actions";
+import { QuestionFilters } from "./question-filters";
 
 interface QuestionsPageProps {
   searchParams: Promise<{
@@ -32,8 +32,6 @@ export default async function MentorQuestionsPage({ searchParams }: QuestionsPag
       ? params.difficulty
       : "";
   const topic = (params.topic ?? "").trim();
-  const topicGroups = getTopicGroupsForSubject(subject);
-  const knownTopics = getTopicsForSubject(subject);
   const mineOnly = params.mine === "1";
 
   let query = supabase
@@ -79,75 +77,12 @@ export default async function MentorQuestionsPage({ searchParams }: QuestionsPag
         </p>
       )}
 
-      <form
-        method="get"
-        className="grid gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4 sm:grid-cols-2 lg:grid-cols-5"
-      >
-        <select
-          name="subject"
-          defaultValue={subject}
-          className="w-full min-w-0 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
-        >
-          <option value="">{ru.questions.filterAllSubjects}</option>
-          <option value="math">{ru.subjects.math}</option>
-          <option value="physics">{ru.subjects.physics}</option>
-        </select>
-
-        <select
-          name="topic"
-          defaultValue={topic}
-          className="w-full min-w-0 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
-        >
-          <option value="">{ru.questions.filterAllTopics}</option>
-          {topic && !knownTopics.includes(topic) && (
-            <option value={topic}>{topic}</option>
-          )}
-          {topicGroups.map((group) => (
-            <optgroup key={group.label} label={group.label}>
-              {group.topics.map((t) => (
-                <option key={t} value={t}>
-                  {t}
-                </option>
-              ))}
-            </optgroup>
-          ))}
-        </select>
-
-        <select
-          name="difficulty"
-          defaultValue={difficulty}
-          className="w-full min-w-0 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
-        >
-          <option value="">{ru.questions.filterAllDifficulties}</option>
-          <option value="easy">{ru.difficulty.easy}</option>
-          <option value="medium">{ru.difficulty.medium}</option>
-          <option value="hard">{ru.difficulty.hard}</option>
-        </select>
-
-        <select
-          name="mine"
-          defaultValue={mineOnly ? "1" : ""}
-          className="w-full min-w-0 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
-        >
-          <option value="">{ru.questions.filterScopeAll}</option>
-          <option value="1">{ru.questions.filterScopeMine}</option>
-        </select>
-
-        <div className="flex flex-wrap items-center gap-2">
-          <button
-            type="submit"
-            className="flex-1 rounded-lg bg-slate-900 px-3 py-2 text-sm font-medium text-white hover:bg-slate-800"
-          >
-            {ru.questions.applyFilters}
-          </button>
-          <Link
-            href="/mentor/questions"
-            className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-700 hover:bg-slate-100"
-          >
-            {ru.questions.resetFilters}
-          </Link>
-        </div>
-      </form>
+      <QuestionFilters
+        subject={subject}
+        topic={topic}
+        difficulty={difficulty}
+        mineOnly={mineOnly}
+      />
 
       {questions.length === 0 ? (
         <p className="rounded-xl border border-slate-200 p-6 text-center text-sm text-slate-600">
