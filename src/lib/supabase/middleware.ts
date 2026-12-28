@@ -33,9 +33,11 @@ export async function updateSession(request: NextRequest) {
     }
   );
 
+  // Read cookie locally for fast UX redirects; pages/actions verify via getUser().
   const {
-    data: { user },
-  } = await supabase.auth.getUser();
+    data: { session },
+  } = await supabase.auth.getSession();
+  const user = session?.user ?? null;
 
   const pathname = request.nextUrl.pathname;
   const isAuthPage = pathname === "/login";
