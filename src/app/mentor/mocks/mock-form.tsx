@@ -6,7 +6,7 @@ import Link from "next/link";
 import { MathText } from "@/components/MathText";
 import { ru } from "@/lib/i18n/ru";
 import type { DifficultyType, SubjectType } from "@/lib/mentor";
-import { MATH_TOPIC_GROUPS } from "@/lib/mentor-types";
+import { getTopicGroupsForSubject, getTopicsForSubject } from "@/lib/mentor-types";
 import { saveMock } from "./actions";
 
 export interface SelectableQuestion {
@@ -49,6 +49,10 @@ export function MockForm({ questions, initial }: MockFormProps) {
   const [error, setError] = useState<string | null>(null);
 
   const selectedSet = useMemo(() => new Set(selectedIds), [selectedIds]);
+  const topicGroups = useMemo(
+    () => getTopicGroupsForSubject(filterSubject),
+    [filterSubject]
+  );
   const questionById = useMemo(
     () => new Map(questions.map((q) => [q.id, q])),
     [questions]
@@ -249,7 +253,9 @@ export function MockForm({ questions, initial }: MockFormProps) {
             onChange={(e) => {
               const next = e.target.value as "" | SubjectType;
               setFilterSubject(next);
-              if (next === "physics") setFilterTopic("");
+              if (filterTopic && !getTopicsForSubject(next).includes(filterTopic)) {
+                setFilterTopic("");
+              }
             }}
             className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
           >
@@ -260,11 +266,10 @@ export function MockForm({ questions, initial }: MockFormProps) {
           <select
             value={filterTopic}
             onChange={(e) => setFilterTopic(e.target.value)}
-            disabled={filterSubject === "physics"}
-            className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm disabled:opacity-50"
+            className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
           >
             <option value="">{ru.questions.filterAllTopics}</option>
-            {MATH_TOPIC_GROUPS.map((group) => (
+            {topicGroups.map((group) => (
               <optgroup key={group.label} label={group.label}>
                 {group.topics.map((t) => (
                   <option key={t} value={t}>

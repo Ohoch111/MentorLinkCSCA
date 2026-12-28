@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 import { MathText } from "@/components/MathText";
 import { ru } from "@/lib/i18n/ru";
 import { requireMentor, type QuestionRow } from "@/lib/mentor";
-import { MATH_TOPIC_GROUPS, MATH_TOPICS } from "@/lib/mentor-types";
+import { getTopicGroupsForSubject, getTopicsForSubject } from "@/lib/mentor-types";
 import { deleteQuestion, duplicateQuestion } from "./actions";
 
 interface QuestionsPageProps {
@@ -32,6 +32,8 @@ export default async function MentorQuestionsPage({ searchParams }: QuestionsPag
       ? params.difficulty
       : "";
   const topic = (params.topic ?? "").trim();
+  const topicGroups = getTopicGroupsForSubject(subject);
+  const knownTopics = getTopicsForSubject(subject);
   const mineOnly = params.mine === "1";
 
   let query = supabase
@@ -97,10 +99,10 @@ export default async function MentorQuestionsPage({ searchParams }: QuestionsPag
           className="w-full min-w-0 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
         >
           <option value="">{ru.questions.filterAllTopics}</option>
-          {topic && !MATH_TOPICS.includes(topic) && (
+          {topic && !knownTopics.includes(topic) && (
             <option value={topic}>{topic}</option>
           )}
-          {MATH_TOPIC_GROUPS.map((group) => (
+          {topicGroups.map((group) => (
             <optgroup key={group.label} label={group.label}>
               {group.topics.map((t) => (
                 <option key={t} value={t}>
