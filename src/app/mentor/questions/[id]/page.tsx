@@ -39,16 +39,16 @@ export default async function QuestionDetailPage({
   const canEdit = role === "owner" || question.author_id === user.id;
 
   return (
-    <main className="mx-auto max-w-6xl space-y-6 px-4 py-8">
-      <header className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-4">
+    <main className="mx-auto max-w-6xl space-y-6 px-4 py-6 sm:py-8">
+      <header className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E4E4E7] pb-4">
         <div className="space-y-1">
           <Link
             href="/mentor/questions"
-            className="text-sm text-slate-600 underline hover:text-slate-900"
+            className="ml-focus rounded text-sm font-medium text-[#1A3270] hover:underline"
           >
             ← {ru.questions.title}
           </Link>
-          <h1 className="text-2xl font-bold tracking-tight">
+          <h1 className="text-2xl font-bold tracking-tight text-[#111827]">
             {canEdit ? ru.questions.editTitle : ru.questions.viewTitle}
           </h1>
         </div>
@@ -58,7 +58,7 @@ export default async function QuestionDetailPage({
             <input type="hidden" name="id" value={question.id} />
             <button
               type="submit"
-              className="rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-800"
+              className="ml-btn-primary min-h-10 rounded-lg px-4 py-2 text-sm font-medium"
             >
               {ru.questions.duplicateButton}
             </button>

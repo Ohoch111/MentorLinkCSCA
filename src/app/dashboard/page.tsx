@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { BrandLogo } from "@/components/BrandLogo";
 import { createClient } from "@/lib/supabase/server";
 import { ru } from "@/lib/i18n/ru";
 import type { MockRow } from "@/lib/mentor-types";
@@ -58,49 +59,64 @@ export default async function DashboardPage() {
   }
 
   return (
-    <main className="mx-auto max-w-3xl space-y-6 px-4 py-8">
-      <header className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-4">
-        <div className="min-w-0">
-          <h1 className="text-2xl font-bold tracking-tight">{ru.dashboard.title}</h1>
-          <p className="break-words text-sm text-slate-600">
-            {ru.dashboard.signedInAs}: {profile?.email ?? user.email} ({ru.roles[role]})
-          </p>
-        </div>
-        <div className="flex flex-wrap items-center gap-3 text-sm">
-          <Link href="/progress" className="text-slate-700 underline hover:text-slate-900">
-            {ru.nav.progress}
-          </Link>
-          <Link href="/join" className="text-slate-700 underline hover:text-slate-900">
-            {ru.nav.joinGroup}
-          </Link>
-          {role !== "student" && (
-            <Link href="/mentor" className="text-slate-700 underline hover:text-slate-900">
-              {ru.nav.mentorPanel}
-            </Link>
-          )}
-          {role === "owner" && (
-            <Link href="/admin" className="text-slate-700 underline hover:text-slate-900">
-              {ru.nav.adminPanel}
-            </Link>
-          )}
+    <main className="mx-auto max-w-3xl space-y-6 px-4 py-6 sm:py-8">
+      <header className="space-y-4 border-b border-[#E4E4E7] pb-5">
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div className="min-w-0 space-y-2">
+            <BrandLogo subtitle={ru.dashboard.title} />
+            <p className="break-words text-sm text-[#52525B]">
+              {ru.dashboard.signedInAs}: {profile?.email ?? user.email} ({ru.roles[role]})
+            </p>
+          </div>
           <form action="/auth/signout" method="post">
             <button
               type="submit"
-              className="rounded-lg border border-slate-300 px-3 py-1.5 hover:bg-slate-50"
+              className="ml-btn-secondary min-h-10 rounded-lg px-3.5 py-1.5 text-sm font-medium"
             >
               {ru.nav.logout}
             </button>
           </form>
         </div>
+
+        <nav className="flex flex-wrap items-center gap-2 text-sm">
+          <Link
+            href="/progress"
+            className="ml-btn-secondary inline-flex min-h-9 items-center rounded-lg px-3 py-1.5 font-medium"
+          >
+            {ru.nav.progress}
+          </Link>
+          <Link
+            href="/join"
+            className="ml-btn-secondary inline-flex min-h-9 items-center rounded-lg px-3 py-1.5 font-medium"
+          >
+            {ru.nav.joinGroup}
+          </Link>
+          {role !== "student" && (
+            <Link
+              href="/mentor"
+              className="ml-btn-secondary inline-flex min-h-9 items-center rounded-lg px-3 py-1.5 font-medium"
+            >
+              {ru.nav.mentorPanel}
+            </Link>
+          )}
+          {role === "owner" && (
+            <Link
+              href="/admin"
+              className="ml-btn-secondary inline-flex min-h-9 items-center rounded-lg px-3 py-1.5 font-medium"
+            >
+              {ru.nav.adminPanel}
+            </Link>
+          )}
+        </nav>
       </header>
 
       <section className="space-y-3">
-        <h2 className="text-lg font-semibold text-slate-900">
+        <h2 className="text-lg font-semibold tracking-tight text-[#111827]">
           {ru.dashboard.mocksTitle}
         </h2>
 
         {mocks.length === 0 ? (
-          <p className="rounded-xl border border-slate-200 bg-slate-50 p-5 text-center text-sm text-slate-600">
+          <p className="rounded-xl border border-[#E4E4E7] bg-white p-6 text-center text-sm text-[#52525B]">
             {ru.dashboard.noMocks}
           </p>
         ) : (
@@ -112,29 +128,29 @@ export default async function DashboardPage() {
               return (
                 <article
                   key={mock.id}
-                  className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-white p-4 sm:flex-row sm:items-center sm:justify-between"
+                  className="ml-card flex flex-col gap-4 rounded-xl p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5"
                 >
                   <div className="min-w-0 space-y-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <h3 className="break-words text-base font-semibold text-slate-900">
+                      <h3 className="break-words text-base font-semibold text-[#111827]">
                         {mock.title}
                       </h3>
                       {active && (
-                        <span className="rounded-full bg-amber-50 px-2.5 py-0.5 text-xs font-medium text-amber-800">
+                        <span className="rounded-md border border-amber-200 bg-amber-50 px-2 py-0.5 text-xs font-medium text-amber-800">
                           {ru.dashboard.inProgressBadge}
                         </span>
                       )}
                     </div>
-                    <p className="text-sm text-slate-600">
+                    <p className="text-sm text-[#52525B]">
                       {ru.subjects[mock.subject]} · {mock.question_count}{" "}
                       {ru.mocks.questionCountSuffix} · {mock.duration_minutes}{" "}
                       {ru.mocks.minutesSuffix}
                     </p>
                     {!active && finished && (
-                      <p className="text-xs text-slate-500">
+                      <p className="text-xs text-[#71717A]">
                         {ru.dashboard.lastAttemptLabel}:{" "}
                         {ru.attemptStatus[finished.status]} ·{" "}
-                        <span className="font-semibold text-slate-800">
+                        <span className="font-semibold text-[#1A3270]">
                           {finished.score ?? 0}%
                         </span>{" "}
                         ({ru.approxScoreLabel})
@@ -142,11 +158,11 @@ export default async function DashboardPage() {
                     )}
                   </div>
 
-                  <div className="flex shrink-0 flex-wrap items-center gap-2 text-sm">
+                  <div className="flex w-full shrink-0 flex-col gap-2 text-sm sm:w-auto sm:flex-row sm:items-center">
                     {active ? (
                       <Link
                         href={`/mocks/${mock.id}`}
-                        className="inline-flex min-h-11 items-center rounded-lg bg-slate-900 px-4 py-2 font-medium text-white hover:bg-slate-800"
+                        className="ml-btn-primary inline-flex min-h-11 items-center justify-center rounded-lg px-4 py-2 font-medium"
                       >
                         {ru.buttons.resume}
                       </Link>
@@ -154,13 +170,13 @@ export default async function DashboardPage() {
                       <>
                         <Link
                           href={`/attempts/${finished.id}`}
-                          className="inline-flex min-h-11 items-center rounded-lg border border-slate-300 px-4 py-2 text-slate-800 hover:bg-slate-50"
+                          className="ml-btn-secondary inline-flex min-h-11 items-center justify-center rounded-lg px-4 py-2 font-medium"
                         >
                           {ru.buttons.review}
                         </Link>
                         <Link
                           href={`/mocks/${mock.id}`}
-                          className="inline-flex min-h-11 items-center rounded-lg bg-slate-900 px-4 py-2 font-medium text-white hover:bg-slate-800"
+                          className="ml-btn-primary inline-flex min-h-11 items-center justify-center rounded-lg px-4 py-2 font-medium"
                         >
                           {ru.buttons.retry}
                         </Link>
@@ -168,7 +184,7 @@ export default async function DashboardPage() {
                     ) : (
                       <Link
                         href={`/mocks/${mock.id}`}
-                        className="inline-flex min-h-11 items-center rounded-lg bg-slate-900 px-4 py-2 font-medium text-white hover:bg-slate-800"
+                        className="ml-btn-primary inline-flex min-h-11 items-center justify-center rounded-lg px-4 py-2 font-medium"
                       >
                         {ru.buttons.start}
                       </Link>
@@ -181,9 +197,9 @@ export default async function DashboardPage() {
         )}
       </section>
 
-      <p className="text-xs text-slate-500">
+      <p className="text-xs text-[#71717A]">
         {ru.dashboard.joinHint}{" "}
-        <Link href="/join" className="text-slate-700 underline hover:text-slate-900">
+        <Link href="/join" className="font-medium text-[#1A3270] hover:underline">
           {ru.nav.joinGroup}
         </Link>
       </p>

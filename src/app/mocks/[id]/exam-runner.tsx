@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
+import { BrandLogo } from "@/components/BrandLogo";
 import { ExamTimer } from "@/components/ExamTimer";
 import { QuestionCard } from "@/components/QuestionCard";
 import { ru } from "@/lib/i18n/ru";
@@ -292,7 +293,7 @@ export function ExamRunner({
 
   if (loading) {
     return (
-      <main className="mx-auto max-w-3xl px-4 py-12 text-center text-sm text-slate-600">
+      <main className="mx-auto max-w-3xl px-4 py-12 text-center text-sm text-[#52525B]">
         {ru.exam.loading}
       </main>
     );
@@ -301,20 +302,20 @@ export function ExamRunner({
   if (error && !attempt) {
     return (
       <main className="mx-auto max-w-3xl space-y-4 px-4 py-12 text-center">
-        <p className="rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">
+        <p className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
           {error}
         </p>
         <div className="flex flex-wrap justify-center gap-3">
           <button
             type="button"
             onClick={() => void startOrResume()}
-            className="min-h-11 rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-800"
+            className="ml-btn-primary min-h-11 rounded-lg px-4 py-2 text-sm font-medium"
           >
             {ru.buttons.retry}
           </button>
           <Link
             href="/dashboard"
-            className="inline-flex min-h-11 items-center rounded-lg border border-slate-300 px-4 py-2 text-sm text-slate-700 hover:bg-slate-50"
+            className="ml-btn-secondary inline-flex min-h-11 items-center rounded-lg px-4 py-2 text-sm font-medium"
           >
             {ru.exam.backToDashboard}
           </Link>
@@ -326,55 +327,55 @@ export function ExamRunner({
   // Review / Result mode
   if (review) {
     return (
-      <main className="mx-auto max-w-3xl space-y-6 px-4 py-6">
-        <section className="space-y-3 rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+      <main className="mx-auto max-w-3xl space-y-6 px-4 py-6 sm:py-8">
+        <section className="ml-card space-y-4 rounded-xl p-4 sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h1 className="min-w-0 break-words text-xl font-bold tracking-tight text-slate-900">
+            <h1 className="min-w-0 break-words text-xl font-bold tracking-tight text-[#111827]">
               {mockTitle}
             </h1>
             <span
-              className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${
+              className={`rounded-md border px-2.5 py-0.5 text-xs font-medium ${
                 review.attempt.status === "expired"
-                  ? "bg-amber-50 text-amber-800"
-                  : "bg-emerald-50 text-emerald-700"
+                  ? "border-amber-200 bg-amber-50 text-amber-800"
+                  : "border-emerald-200 bg-emerald-50 text-emerald-700"
               }`}
             >
               {ru.attemptStatus[review.attempt.status]}
             </span>
           </div>
 
-          <div className="grid grid-cols-3 gap-2 text-center">
-            <div className="min-w-0 rounded-lg bg-slate-50 p-2.5 sm:p-3">
-              <p className="text-lg font-bold text-slate-900 sm:text-2xl">
+          <div className="grid grid-cols-3 gap-2 text-center sm:gap-3">
+            <div className="min-w-0 rounded-lg border border-[#CBD6EC] bg-[#EEF2FA] p-2.5 sm:p-3.5">
+              <p className="text-lg font-bold text-[#1A3270] sm:text-2xl">
                 {review.attempt.score ?? 0}%
               </p>
-              <p className="text-[11px] text-slate-500">{ru.approxScoreLabel}</p>
+              <p className="text-[11px] text-[#52525B]">{ru.approxScoreLabel}</p>
             </div>
-            <div className="min-w-0 rounded-lg bg-slate-50 p-2.5 sm:p-3">
-              <p className="text-lg font-bold text-slate-900 sm:text-2xl">
+            <div className="min-w-0 rounded-lg border border-[#E4E4E7] bg-[#FAFAFA] p-2.5 sm:p-3.5">
+              <p className="text-lg font-bold text-[#111827] sm:text-2xl">
                 {review.attempt.correct_count ?? 0}/{review.attempt.total_questions}
               </p>
-              <p className="text-[11px] text-slate-500">{ru.exam.correctLabel}</p>
+              <p className="text-[11px] text-[#71717A]">{ru.exam.correctLabel}</p>
             </div>
-            <div className="min-w-0 rounded-lg bg-slate-50 p-2.5 sm:p-3">
-              <p className="text-sm font-semibold text-slate-900">
+            <div className="min-w-0 rounded-lg border border-[#E4E4E7] bg-[#FAFAFA] p-2.5 sm:p-3.5">
+              <p className="text-sm font-semibold text-[#111827] sm:text-base">
                 {formatDuration(review.attempt.time_spent_sec)}
               </p>
-              <p className="text-[11px] text-slate-500">{ru.exam.timeSpentLabel}</p>
+              <p className="text-[11px] text-[#71717A]">{ru.exam.timeSpentLabel}</p>
             </div>
           </div>
 
           <div className="flex flex-wrap gap-2 pt-1">
             <Link
               href="/dashboard"
-              className="inline-flex min-h-11 items-center rounded-lg border border-slate-300 px-4 py-2 text-sm text-slate-800 hover:bg-slate-50"
+              className="ml-btn-secondary inline-flex min-h-11 items-center rounded-lg px-4 py-2 text-sm font-medium"
             >
               {ru.exam.backToDashboard}
             </Link>
             <button
               type="button"
               onClick={() => void startOrResume()}
-              className="min-h-11 rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-800"
+              className="ml-btn-primary min-h-11 rounded-lg px-4 py-2 text-sm font-medium"
             >
               {ru.buttons.retry}
             </button>
@@ -382,7 +383,7 @@ export function ExamRunner({
         </section>
 
         <section className="space-y-4">
-          <h2 className="text-lg font-semibold text-slate-900">
+          <h2 className="text-lg font-semibold tracking-tight text-[#111827]">
             {ru.exam.reviewTitle}
           </h2>
           {review.items.map((item) => (
@@ -414,9 +415,9 @@ export function ExamRunner({
   const currentQuestion = questions[currentIndex];
   if (!currentQuestion || !attempt || !serverNow) {
     return (
-      <main className="mx-auto max-w-3xl space-y-4 px-4 py-12 text-center text-sm text-slate-600">
+      <main className="mx-auto max-w-3xl space-y-4 px-4 py-12 text-center text-sm text-[#52525B]">
         <p>{ru.exam.noQuestions}</p>
-        <Link href="/dashboard" className="underline">
+        <Link href="/dashboard" className="font-medium text-[#1A3270] hover:underline">
           {ru.exam.backToDashboard}
         </Link>
       </main>
@@ -436,16 +437,17 @@ export function ExamRunner({
       : ru.exam.saveStatusIdle;
 
   return (
-    <div className="min-h-screen bg-slate-50">
-      <header className="sticky top-0 z-20 border-b border-slate-200 bg-white/95 backdrop-blur">
+    <div className="min-h-screen bg-[#FAFAFA]">
+      <header className="sticky top-0 z-20 border-b border-[#E4E4E7] bg-white/95 backdrop-blur">
         <div className="mx-auto flex max-w-3xl items-center justify-between gap-2 px-3 py-2.5 sm:px-4">
-          <div className="flex min-w-0 items-center gap-2">
+          <div className="flex min-w-0 items-center gap-2.5">
+            <BrandLogo compact />
             <ExamTimer
               expiresAt={attempt.expires_at}
               serverNow={serverNow}
               onExpire={() => void handleSubmit()}
             />
-            <span className="shrink-0 text-sm font-semibold text-slate-800">
+            <span className="shrink-0 font-mono text-sm font-semibold text-[#111827] tabular-nums">
               {currentIndex + 1} / {questions.length}
             </span>
           </div>
@@ -453,13 +455,13 @@ export function ExamRunner({
           <button
             type="button"
             onClick={() => setGridOpen((v) => !v)}
-            className="min-h-10 shrink-0 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-800 hover:bg-slate-50 sm:text-sm"
+            className="ml-btn-secondary min-h-10 shrink-0 rounded-lg px-3 py-1.5 text-xs font-medium sm:text-sm"
           >
             {ru.exam.gridButton}
           </button>
         </div>
 
-        <div className="mx-auto flex max-w-3xl items-center justify-between gap-2 border-t border-slate-100 px-3 py-1 text-xs text-slate-500 sm:px-4">
+        <div className="mx-auto flex max-w-3xl items-center justify-between gap-2 border-t border-[#F4F4F5] px-3 py-1.5 text-xs text-[#71717A] sm:px-4">
           <span className="truncate">{mockTitle}</span>
           <span
             className={`shrink-0 font-medium ${
@@ -467,7 +469,7 @@ export function ExamRunner({
                 ? "text-amber-700"
                 : saveStatus === "saved"
                 ? "text-emerald-700"
-                : "text-slate-500"
+                : "text-[#71717A]"
             }`}
           >
             {statusText}
@@ -477,22 +479,22 @@ export function ExamRunner({
 
       <main className="mx-auto max-w-3xl space-y-4 px-3 py-4 sm:px-4 sm:py-6">
         {error && (
-          <p className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-sm text-rose-700">
+          <p className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">
             {error}
           </p>
         )}
 
         {gridOpen && (
-          <section className="space-y-3 rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+          <section className="ml-card space-y-3 rounded-xl p-4 sm:p-5">
             <div className="flex items-center justify-between gap-2">
-              <h2 className="text-sm font-semibold text-slate-900">
+              <h2 className="text-sm font-semibold text-[#111827]">
                 {ru.exam.gridTitle} ({ru.exam.answeredCount}: {answeredCount}/
                 {questions.length})
               </h2>
               <button
                 type="button"
                 onClick={() => setGridOpen(false)}
-                className="text-xs text-slate-600 underline"
+                className="ml-focus rounded text-xs font-medium text-[#1A3270] hover:underline"
               >
                 {ru.exam.gridClose}
               </button>
@@ -510,12 +512,12 @@ export function ExamRunner({
                       setCurrentIndex(idx);
                       setGridOpen(false);
                     }}
-                    className={`flex h-11 items-center justify-center rounded-lg border text-sm font-semibold transition ${
+                    className={`ml-focus flex h-11 items-center justify-center rounded-lg border font-mono text-sm font-semibold transition ${
                       isCurrent
-                        ? "border-slate-900 bg-slate-900 text-white"
+                        ? "border-[#1A3270] bg-[#1A3270] text-white"
                         : isAnswered
                         ? "border-emerald-300 bg-emerald-50 text-emerald-800"
-                        : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
+                        : "border-[#E4E4E7] bg-white text-[#52525B] hover:bg-[#F4F4F5]"
                     }`}
                   >
                     {idx + 1}
@@ -528,7 +530,7 @@ export function ExamRunner({
               type="button"
               disabled={submitting}
               onClick={() => setConfirmOpen(true)}
-              className="min-h-12 w-full rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-800 disabled:opacity-60"
+              className="ml-btn-primary min-h-12 w-full rounded-lg px-4 py-2 text-sm font-medium disabled:opacity-60"
             >
               {ru.buttons.submit}
             </button>
@@ -549,7 +551,7 @@ export function ExamRunner({
                 type="button"
                 disabled={submitting}
                 onClick={() => void handleSubmit()}
-                className="min-h-11 rounded-lg bg-slate-900 px-4 py-2 font-medium text-white hover:bg-slate-800 disabled:opacity-60"
+                className="ml-btn-primary min-h-11 rounded-lg px-4 py-2 font-medium disabled:opacity-60"
               >
                 {submitting ? ru.exam.submitting : ru.buttons.submit}
               </button>
@@ -557,7 +559,7 @@ export function ExamRunner({
                 type="button"
                 disabled={submitting}
                 onClick={() => setConfirmOpen(false)}
-                className="min-h-11 rounded-lg border border-slate-300 bg-white px-4 py-2 text-slate-800 hover:bg-slate-50"
+                className="ml-btn-secondary min-h-11 rounded-lg px-4 py-2 font-medium"
               >
                 {ru.buttons.cancel}
               </button>
@@ -583,12 +585,12 @@ export function ExamRunner({
           disabled={submitting}
         />
 
-        <nav className="flex items-center justify-between gap-3 pt-1">
+        <nav className="flex items-center justify-between gap-3 pt-1 pb-4">
           <button
             type="button"
             disabled={currentIndex === 0}
             onClick={() => setCurrentIndex((i) => Math.max(0, i - 1))}
-            className="min-h-12 flex-1 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-800 hover:bg-slate-50 disabled:opacity-40"
+            className="ml-btn-secondary min-h-12 flex-1 rounded-lg px-4 py-2 text-sm font-medium disabled:opacity-40"
           >
             {ru.exam.prevButton}
           </button>
@@ -599,7 +601,7 @@ export function ExamRunner({
               onClick={() =>
                 setCurrentIndex((i) => Math.min(questions.length - 1, i + 1))
               }
-              className="min-h-12 flex-1 rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-800"
+              className="ml-btn-primary min-h-12 flex-1 rounded-lg px-4 py-2 text-sm font-medium"
             >
               {ru.exam.nextButton}
             </button>
@@ -608,7 +610,7 @@ export function ExamRunner({
               type="button"
               disabled={submitting}
               onClick={() => setConfirmOpen(true)}
-              className="min-h-12 flex-1 rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-800 disabled:opacity-60"
+              className="ml-btn-primary min-h-12 flex-1 rounded-lg px-4 py-2 text-sm font-medium disabled:opacity-60"
             >
               {ru.buttons.submit}
             </button>

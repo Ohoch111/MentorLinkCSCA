@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { BrandLogo } from "@/components/BrandLogo";
 import { requireMentor } from "@/lib/mentor";
 import { ru } from "@/lib/i18n/ru";
 
@@ -114,24 +115,24 @@ export default async function MentorPage({ searchParams }: MentorPageProps) {
   }
 
   return (
-    <main className="mx-auto max-w-5xl space-y-6 px-4 py-8">
-      <header className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-4">
-        <div className="min-w-0">
-          <h1 className="text-2xl font-bold tracking-tight">{ru.mentor.title}</h1>
-          <p className="break-words text-sm text-slate-600">
+    <main className="mx-auto max-w-5xl space-y-6 px-4 py-6 sm:py-8">
+      <header className="flex flex-wrap items-start justify-between gap-4 border-b border-[#E4E4E7] pb-5">
+        <div className="min-w-0 space-y-2">
+          <BrandLogo subtitle={ru.mentor.title} />
+          <p className="break-words text-sm text-[#52525B]">
             {ru.mentor.signedInAs}: {email} ({ru.roles[role]})
           </p>
         </div>
-        <div className="flex flex-wrap items-center gap-3 text-sm">
+        <div className="flex flex-wrap items-center gap-2 text-sm">
           {role === "owner" && (
-            <Link href="/admin" className="text-slate-700 underline hover:text-slate-900">
+            <Link href="/admin" className="ml-btn-secondary inline-flex min-h-9 items-center rounded-lg px-3 py-1.5 font-medium">
               {ru.nav.adminPanel}
             </Link>
           )}
           <form action="/auth/signout" method="post">
             <button
               type="submit"
-              className="rounded-lg border border-slate-300 px-3 py-1.5 hover:bg-slate-50"
+              className="ml-btn-secondary min-h-9 rounded-lg px-3 py-1.5 font-medium"
             >
               {ru.nav.logout}
             </button>
@@ -142,38 +143,38 @@ export default async function MentorPage({ searchParams }: MentorPageProps) {
       <div className="grid gap-4 sm:grid-cols-2">
         <Link
           href="/mentor/questions"
-          className="rounded-xl border border-slate-200 bg-white p-5 transition hover:border-slate-400 hover:bg-slate-50"
+          className="ml-card ml-focus rounded-xl p-5 transition hover:border-[#CBD6EC] hover:bg-[#F4F7FC]"
         >
-          <h2 className="text-base font-semibold text-slate-900">
+          <h2 className="text-base font-semibold text-[#1A3270]">
             {ru.mentor.questionsCardTitle}
           </h2>
-          <p className="mt-1 text-sm text-slate-600">{ru.mentor.questionsCardDesc}</p>
+          <p className="mt-1 text-sm text-[#52525B]">{ru.mentor.questionsCardDesc}</p>
         </Link>
         <Link
           href="/mentor/mocks"
-          className="rounded-xl border border-slate-200 bg-white p-5 transition hover:border-slate-400 hover:bg-slate-50"
+          className="ml-card ml-focus rounded-xl p-5 transition hover:border-[#CBD6EC] hover:bg-[#F4F7FC]"
         >
-          <h2 className="text-base font-semibold text-slate-900">
+          <h2 className="text-base font-semibold text-[#1A3270]">
             {ru.mentor.mocksCardTitle}
           </h2>
-          <p className="mt-1 text-sm text-slate-600">{ru.mentor.mocksCardDesc}</p>
+          <p className="mt-1 text-sm text-[#52525B]">{ru.mentor.mocksCardDesc}</p>
         </Link>
       </div>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold text-slate-900">
+        <h2 className="text-lg font-semibold tracking-tight text-[#111827]">
           {ru.mentor.resultsTitle}
         </h2>
 
         <form
           method="get"
-          className="grid gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4 sm:grid-cols-3"
+          className="ml-card grid gap-3 rounded-xl bg-[#FAFAFA] p-4 sm:grid-cols-3"
         >
           <select
             name="group"
             defaultValue={selectedGroupId}
             aria-label={ru.mentor.filterGroup}
-            className="w-full min-w-0 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
+            className="ml-input w-full min-w-0 rounded-lg border border-[#D4D4D8] bg-white px-3 py-2 text-sm text-[#111827]"
           >
             <option value="">{ru.mentor.allGroups}</option>
             {groups.map((g) => (
@@ -187,7 +188,7 @@ export default async function MentorPage({ searchParams }: MentorPageProps) {
             name="mock"
             defaultValue={selectedMockId}
             aria-label={ru.mentor.filterMock}
-            className="w-full min-w-0 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
+            className="ml-input w-full min-w-0 rounded-lg border border-[#D4D4D8] bg-white px-3 py-2 text-sm text-[#111827]"
           >
             <option value="">{ru.mentor.allMocks}</option>
             {mocks.map((m) => (
@@ -200,13 +201,13 @@ export default async function MentorPage({ searchParams }: MentorPageProps) {
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="submit"
-              className="flex-1 rounded-lg bg-slate-900 px-3 py-2 text-sm font-medium text-white hover:bg-slate-800"
+              className="ml-btn-primary min-h-10 flex-1 rounded-lg px-3 py-2 text-sm font-medium"
             >
               {ru.questions.applyFilters}
             </button>
             <Link
               href="/mentor"
-              className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-700 hover:bg-slate-100"
+              className="ml-btn-secondary inline-flex min-h-10 items-center rounded-lg px-3 py-2 text-sm font-medium"
             >
               {ru.questions.resetFilters}
             </Link>
@@ -214,24 +215,24 @@ export default async function MentorPage({ searchParams }: MentorPageProps) {
         </form>
 
         {students.length === 0 ? (
-          <p className="rounded-xl border border-slate-200 bg-slate-50 p-6 text-center text-sm text-slate-600">
+          <p className="rounded-xl border border-[#E4E4E7] bg-white p-6 text-center text-sm text-[#52525B]">
             {ru.mentor.noStudents}
           </p>
         ) : (
-          <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+          <div className="ml-card overflow-x-auto rounded-xl">
             <table className="w-full min-w-[560px] text-left text-sm">
-              <thead className="border-b border-slate-200 bg-slate-50 text-xs text-slate-600">
+              <thead className="border-b border-[#E4E4E7] bg-[#FAFAFA] text-xs text-[#52525B]">
                 <tr>
                   <th className="px-4 py-3 font-medium">{ru.mentor.studentCol}</th>
                   <th className="px-4 py-3 font-medium">
                     {ru.mentor.lastScoreCol}{" "}
-                    <span className="font-normal text-slate-400">
+                    <span className="font-normal text-[#71717A]">
                       ({ru.approxScoreLabel})
                     </span>
                   </th>
                   <th className="px-4 py-3 font-medium">
                     {ru.mentor.bestScoreCol}{" "}
-                    <span className="font-normal text-slate-400">
+                    <span className="font-normal text-[#71717A]">
                       ({ru.approxScoreLabel})
                     </span>
                   </th>
@@ -241,39 +242,39 @@ export default async function MentorPage({ searchParams }: MentorPageProps) {
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-[#F4F4F5]">
                 {students.map((student) => {
                   const stat = statsByStudent.get(student.id);
                   const displayName = student.full_name.trim() || student.email;
                   return (
-                    <tr key={student.id} className="hover:bg-slate-50">
+                    <tr key={student.id} className="hover:bg-[#FAFAFA]">
                       <td className="px-4 py-3">
-                        <p className="font-medium text-slate-900">{displayName}</p>
+                        <p className="font-medium text-[#111827]">{displayName}</p>
                         {student.full_name.trim() && (
-                          <p className="text-xs text-slate-500">{student.email}</p>
+                          <p className="text-xs text-[#71717A]">{student.email}</p>
                         )}
                       </td>
-                      <td className="whitespace-nowrap px-4 py-3 text-slate-900">
+                      <td className="whitespace-nowrap px-4 py-3 text-[#111827]">
                         {stat ? (
-                          <span className="font-semibold">{stat.lastScore}%</span>
+                          <span className="font-semibold text-[#1A3270]">{stat.lastScore}%</span>
                         ) : (
-                          <span className="text-slate-400">—</span>
+                          <span className="text-[#A1A1AA]">—</span>
                         )}
                       </td>
-                      <td className="whitespace-nowrap px-4 py-3 text-slate-900">
+                      <td className="whitespace-nowrap px-4 py-3 text-[#111827]">
                         {stat ? (
-                          <span className="font-semibold">{stat.bestScore}%</span>
+                          <span className="font-semibold text-[#111827]">{stat.bestScore}%</span>
                         ) : (
-                          <span className="text-slate-400">—</span>
+                          <span className="text-[#A1A1AA]">—</span>
                         )}
                       </td>
-                      <td className="whitespace-nowrap px-4 py-3 text-slate-700">
+                      <td className="whitespace-nowrap px-4 py-3 text-[#52525B]">
                         {stat ? stat.count : ru.mentor.noAttemptsYet}
                       </td>
                       <td className="whitespace-nowrap px-4 py-3 text-right">
                         <Link
                           href={`/mentor/students/${student.id}`}
-                          className="font-medium text-slate-900 underline hover:text-slate-700"
+                          className="ml-focus rounded font-medium text-[#1A3270] hover:underline"
                         >
                           {ru.mentor.openStudent}
                         </Link>

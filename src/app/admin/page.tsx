@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { BrandLogo } from "@/components/BrandLogo";
 import { createClient } from "@/lib/supabase/server";
 import { ru } from "@/lib/i18n/ru";
 import {
@@ -41,23 +42,23 @@ export default async function AdminPage() {
   const groupNameById = new Map((groups ?? []).map((g) => [g.id, g.name]));
 
   return (
-    <main className="mx-auto max-w-5xl space-y-8 px-4 py-8">
-      <header className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-4">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight">{ru.admin.title}</h1>
-          <p className="text-sm text-slate-600">{ru.admin.subtitle}</p>
+    <main className="mx-auto max-w-5xl space-y-8 px-4 py-6 sm:py-8">
+      <header className="flex flex-wrap items-start justify-between gap-4 border-b border-[#E4E4E7] pb-5">
+        <div className="space-y-2">
+          <BrandLogo subtitle={ru.admin.title} />
+          <p className="text-sm text-[#52525B]">{ru.admin.subtitle}</p>
         </div>
-        <div className="flex items-center gap-3 text-sm">
-          <Link href="/mentor" className="text-slate-700 underline hover:text-slate-900">
+        <div className="flex flex-wrap items-center gap-2 text-sm">
+          <Link href="/mentor" className="ml-btn-secondary inline-flex min-h-9 items-center rounded-lg px-3 py-1.5 font-medium">
             {ru.nav.mentorPanel}
           </Link>
-          <Link href="/dashboard" className="text-slate-700 underline hover:text-slate-900">
+          <Link href="/dashboard" className="ml-btn-secondary inline-flex min-h-9 items-center rounded-lg px-3 py-1.5 font-medium">
             {ru.nav.dashboard}
           </Link>
           <form action="/auth/signout" method="post">
             <button
               type="submit"
-              className="rounded-lg border border-slate-300 px-3 py-1.5 hover:bg-slate-50"
+              className="ml-btn-secondary min-h-9 rounded-lg px-3 py-1.5 font-medium"
             >
               {ru.nav.logout}
             </button>
@@ -66,7 +67,7 @@ export default async function AdminPage() {
       </header>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">{ru.admin.groupsTitle}</h2>
+        <h2 className="text-lg font-semibold tracking-tight text-[#111827]">{ru.admin.groupsTitle}</h2>
 
         <form action={createGroup} className="flex flex-col gap-2 sm:flex-row">
           <input
@@ -74,11 +75,11 @@ export default async function AdminPage() {
             type="text"
             required
             placeholder={ru.admin.newGroupPlaceholder}
-            className="flex-1 rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-slate-900"
+            className="ml-input flex-1 rounded-lg border border-[#D4D4D8] bg-white px-3.5 py-2.5 text-sm text-[#111827] placeholder:text-[#A1A1AA]"
           />
           <button
             type="submit"
-            className="rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-800"
+            className="ml-btn-primary min-h-10 rounded-lg px-4 py-2 text-sm font-medium"
           >
             {ru.admin.createGroup}
           </button>
@@ -91,15 +92,15 @@ export default async function AdminPage() {
               return (
                 <div
                   key={group.id}
-                  className="rounded-xl border border-slate-200 bg-white p-4"
+                  className="ml-card rounded-xl p-4 sm:p-5"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <h3 className="font-semibold text-slate-900">{group.name}</h3>
+                    <h3 className="font-semibold text-[#111827]">{group.name}</h3>
                     <form action={createInviteCode}>
                       <input type="hidden" name="groupId" value={group.id} />
                       <button
                         type="submit"
-                        className="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-medium hover:bg-slate-50"
+                        className="ml-btn-secondary min-h-9 rounded-lg px-3 py-1.5 text-xs font-medium"
                       >
                         {ru.buttons.generateCode}
                       </button>
@@ -111,20 +112,20 @@ export default async function AdminPage() {
                       groupInvites.map((inv) => (
                         <div
                           key={inv.id}
-                          className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-slate-50 px-3 py-2 text-sm"
+                          className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#E4E4E7] bg-[#FAFAFA] px-3 py-2 text-sm"
                         >
                           <div className="flex flex-wrap items-center gap-3">
-                            <code className="font-mono font-semibold">{inv.code}</code>
+                            <code className="font-mono font-semibold text-[#1A3270]">{inv.code}</code>
                             <span
                               className={
                                 inv.is_active
-                                  ? "rounded bg-emerald-100 px-2 py-0.5 text-xs text-emerald-800"
-                                  : "rounded bg-slate-200 px-2 py-0.5 text-xs text-slate-600"
+                                  ? "rounded-md border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-700"
+                                  : "rounded-md border border-[#E4E4E7] bg-[#F4F4F5] px-2 py-0.5 text-xs text-[#71717A]"
                               }
                             >
                               {inv.is_active ? ru.admin.activeBadge : ru.admin.revokedBadge}
                             </span>
-                            <span className="text-xs text-slate-500">
+                            <span className="text-xs text-[#71717A]">
                               {ru.admin.usedLabel}: {inv.used_count}
                             </span>
                           </div>
@@ -133,7 +134,7 @@ export default async function AdminPage() {
                               <input type="hidden" name="inviteId" value={inv.id} />
                               <button
                                 type="submit"
-                                className="text-xs font-medium text-red-700 hover:underline"
+                                className="ml-focus rounded text-xs font-medium text-red-700 hover:underline"
                               >
                                 {ru.buttons.revoke}
                               </button>
@@ -142,7 +143,7 @@ export default async function AdminPage() {
                         </div>
                       ))
                     ) : (
-                      <p className="text-xs text-slate-500">{ru.admin.noInvites}</p>
+                      <p className="text-xs text-[#71717A]">{ru.admin.noInvites}</p>
                     )}
                   </div>
                 </div>
@@ -150,38 +151,38 @@ export default async function AdminPage() {
             })}
           </div>
         ) : (
-          <p className="text-sm text-slate-500">{ru.admin.noGroups}</p>
+          <p className="text-sm text-[#71717A]">{ru.admin.noGroups}</p>
         )}
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">{ru.admin.usersTitle}</h2>
+        <h2 className="text-lg font-semibold tracking-tight text-[#111827]">{ru.admin.usersTitle}</h2>
 
         {profiles && profiles.length > 0 ? (
-          <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
-            <table className="w-full text-left text-sm">
-              <thead className="border-b border-slate-200 bg-slate-50 text-xs uppercase text-slate-500">
+          <div className="ml-card overflow-x-auto rounded-xl">
+            <table className="w-full min-w-[680px] text-left text-sm">
+              <thead className="border-b border-[#E4E4E7] bg-[#FAFAFA] text-xs uppercase text-[#52525B]">
                 <tr>
-                  <th className="px-4 py-3">{ru.admin.emailCol}</th>
-                  <th className="px-4 py-3">{ru.admin.nameCol}</th>
-                  <th className="px-4 py-3">{ru.admin.roleCol}</th>
-                  <th className="px-4 py-3">{ru.admin.groupsCol}</th>
-                  <th className="px-4 py-3">{ru.admin.assignGroupLabel}</th>
+                  <th className="px-4 py-3 font-medium">{ru.admin.emailCol}</th>
+                  <th className="px-4 py-3 font-medium">{ru.admin.nameCol}</th>
+                  <th className="px-4 py-3 font-medium">{ru.admin.roleCol}</th>
+                  <th className="px-4 py-3 font-medium">{ru.admin.groupsCol}</th>
+                  <th className="px-4 py-3 font-medium">{ru.admin.assignGroupLabel}</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-200">
+              <tbody className="divide-y divide-[#F4F4F5]">
                 {profiles.map((p) => {
                   const userGroups = (members ?? [])
                     .filter((m) => m.user_id === p.id)
                     .map((m) => groupNameById.get(m.group_id) ?? m.group_id);
 
                   return (
-                    <tr key={p.id}>
-                      <td className="px-4 py-3 font-medium">{p.email}</td>
-                      <td className="px-4 py-3 text-slate-600">{p.full_name || "—"}</td>
+                    <tr key={p.id} className="hover:bg-[#FAFAFA]">
+                      <td className="px-4 py-3 font-medium text-[#111827]">{p.email}</td>
+                      <td className="px-4 py-3 text-[#52525B]">{p.full_name || "—"}</td>
                       <td className="px-4 py-3">
                         {p.role === "owner" ? (
-                          <span className="text-xs font-medium text-slate-700">
+                          <span className="rounded-md bg-[#EEF2FA] px-2 py-0.5 text-xs font-medium text-[#1A3270]">
                             {ru.admin.ownerFixed}
                           </span>
                         ) : (
@@ -190,26 +191,26 @@ export default async function AdminPage() {
                             <select
                               name="role"
                               defaultValue={p.role}
-                              className="rounded border border-slate-300 px-2 py-1 text-xs"
+                              className="ml-input rounded-md border border-[#D4D4D8] bg-white px-2 py-1 text-xs text-[#111827]"
                             >
                               <option value="student">{ru.roles.student}</option>
                               <option value="mentor">{ru.roles.mentor}</option>
                             </select>
                             <button
                               type="submit"
-                              className="rounded border border-slate-300 px-2 py-1 text-xs hover:bg-slate-50"
+                              className="ml-btn-secondary rounded-md px-2.5 py-1 text-xs font-medium"
                             >
                               {ru.buttons.save}
                             </button>
                           </form>
                         )}
                       </td>
-                      <td className="px-4 py-3 text-slate-600">
+                      <td className="px-4 py-3 text-[#52525B]">
                         {userGroups.length > 0 ? userGroups.join(", ") : "—"}
                       </td>
                       <td className="px-4 py-3">
                         {p.role === "owner" || !groups || groups.length === 0 ? (
-                          <span className="text-xs text-slate-400">—</span>
+                          <span className="text-xs text-[#A1A1AA]">—</span>
                         ) : (
                           <form action={assignUserToGroup} className="flex items-center gap-2">
                             <input type="hidden" name="userId" value={p.id} />
@@ -218,7 +219,7 @@ export default async function AdminPage() {
                               name="groupId"
                               required
                               defaultValue=""
-                              className="rounded border border-slate-300 px-2 py-1 text-xs"
+                              className="ml-input rounded-md border border-[#D4D4D8] bg-white px-2 py-1 text-xs text-[#111827]"
                             >
                               <option value="" disabled>
                                 {ru.admin.selectGroup}
@@ -231,7 +232,7 @@ export default async function AdminPage() {
                             </select>
                             <button
                               type="submit"
-                              className="rounded border border-slate-300 px-2 py-1 text-xs hover:bg-slate-50"
+                              className="ml-btn-secondary rounded-md px-2.5 py-1 text-xs font-medium"
                             >
                               {ru.buttons.assign}
                             </button>
@@ -245,7 +246,7 @@ export default async function AdminPage() {
             </table>
           </div>
         ) : (
-          <p className="text-sm text-slate-500">{ru.admin.noUsers}</p>
+          <p className="text-sm text-[#71717A]">{ru.admin.noUsers}</p>
         )}
       </section>
     </main>

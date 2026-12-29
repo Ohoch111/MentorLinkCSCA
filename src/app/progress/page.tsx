@@ -65,24 +65,24 @@ export default async function ProgressPage() {
 
   return (
     <main className="mx-auto max-w-4xl space-y-8 px-4 py-6 sm:py-8">
-      <header className="space-y-2 border-b border-slate-200 pb-4">
-        <div className="flex flex-wrap items-center gap-3 text-sm text-slate-600">
-          <Link href="/dashboard" className="underline hover:text-slate-900">
+      <header className="space-y-2 border-b border-[#E4E4E7] pb-4">
+        <div className="flex flex-wrap items-center gap-3 text-sm text-[#52525B]">
+          <Link href="/dashboard" className="ml-focus rounded font-medium text-[#1A3270] hover:underline">
             {ru.exam.backToDashboard}
           </Link>
         </div>
-        <h1 className="text-2xl font-bold tracking-tight">
+        <h1 className="text-2xl font-bold tracking-tight text-[#111827]">
           {ru.progress.title}
         </h1>
-        <p className="text-sm text-slate-600">{ru.progress.subtitle}</p>
+        <p className="text-sm text-[#52525B]">{ru.progress.subtitle}</p>
       </header>
 
       <section className="space-y-3">
-        <h2 className="text-lg font-semibold text-slate-900">
+        <h2 className="text-lg font-semibold tracking-tight text-[#111827]">
           {ru.progress.topicsTitle}
         </h2>
         {topicStats.length === 0 ? (
-          <p className="rounded-xl border border-slate-200 bg-slate-50 p-5 text-center text-sm text-slate-600">
+          <p className="rounded-xl border border-[#E4E4E7] bg-white p-5 text-center text-sm text-[#52525B]">
             {ru.progress.noTopics}
           </p>
         ) : (
@@ -90,27 +90,27 @@ export default async function ProgressPage() {
             {topicStats.map((item) => (
               <div
                 key={item.topic}
-                className="space-y-1.5 rounded-xl border border-slate-200 bg-white p-4"
+                className="ml-card space-y-2 rounded-xl p-4"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
-                  <span className="min-w-0 break-words font-medium text-slate-900">
+                  <span className="min-w-0 break-words font-medium text-[#111827]">
                     {item.topic}
                   </span>
-                  <span className="text-slate-600">
-                    <span className="font-semibold text-slate-900">
+                  <span className="text-[#52525B]">
+                    <span className="font-semibold text-[#1A3270]">
                       {item.accuracy}%
                     </span>{" "}
                     · {item.correct}/{item.total}
                   </span>
                 </div>
-                <div className="h-2 overflow-hidden rounded-full bg-slate-100">
+                <div className="h-2 overflow-hidden rounded-full bg-[#F4F4F5]">
                   <div
                     className={`h-full rounded-full ${
                       item.accuracy >= 80
-                        ? "bg-emerald-500"
+                        ? "bg-emerald-600"
                         : item.accuracy >= 50
                         ? "bg-amber-500"
-                        : "bg-rose-500"
+                        : "bg-red-600"
                     }`}
                     style={{ width: `${item.accuracy}%` }}
                   />
@@ -122,24 +122,24 @@ export default async function ProgressPage() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-lg font-semibold text-slate-900">
+        <h2 className="text-lg font-semibold tracking-tight text-[#111827]">
           {ru.progress.attemptsTitle}
         </h2>
         {attempts.length === 0 ? (
-          <p className="rounded-xl border border-slate-200 bg-slate-50 p-5 text-center text-sm text-slate-600">
+          <p className="rounded-xl border border-[#E4E4E7] bg-white p-5 text-center text-sm text-[#52525B]">
             {ru.progress.noAttempts}
           </p>
         ) : (
-          <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+          <div className="ml-card overflow-x-auto rounded-xl">
             <table className="w-full min-w-[600px] text-left text-sm">
-              <thead className="border-b border-slate-200 bg-slate-50 text-xs text-slate-600">
+              <thead className="border-b border-[#E4E4E7] bg-[#FAFAFA] text-xs text-[#52525B]">
                 <tr>
                   <th className="px-4 py-3 font-medium">{ru.progress.mockCol}</th>
                   <th className="px-4 py-3 font-medium">{ru.progress.dateCol}</th>
                   <th className="px-4 py-3 font-medium">{ru.progress.statusCol}</th>
                   <th className="px-4 py-3 font-medium">
                     {ru.progress.scoreCol}{" "}
-                    <span className="font-normal text-slate-400">
+                    <span className="font-normal text-[#71717A]">
                       ({ru.approxScoreLabel})
                     </span>
                   </th>
@@ -147,39 +147,39 @@ export default async function ProgressPage() {
                   <th className="px-4 py-3 font-medium" />
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-[#F4F4F5]">
                 {attempts.map((a) => (
-                  <tr key={a.id} className="hover:bg-slate-50">
-                    <td className="px-4 py-3 font-medium text-slate-900">
+                  <tr key={a.id} className="hover:bg-[#FAFAFA]">
+                    <td className="px-4 py-3 font-medium text-[#111827]">
                       {a.mocks?.title ?? "—"}
                     </td>
-                    <td className="whitespace-nowrap px-4 py-3 text-slate-600">
+                    <td className="whitespace-nowrap px-4 py-3 text-[#52525B]">
                       {formatDate(a.submitted_at ?? a.started_at)}
                     </td>
                     <td className="px-4 py-3">
                       <span
-                        className={`inline-block whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-medium ${
+                        className={`inline-block whitespace-nowrap rounded-md border px-2 py-0.5 text-xs font-medium ${
                           a.status === "expired"
-                            ? "bg-amber-50 text-amber-800"
-                            : "bg-emerald-50 text-emerald-700"
+                            ? "border-amber-200 bg-amber-50 text-amber-800"
+                            : "border-emerald-200 bg-emerald-50 text-emerald-700"
                         }`}
                       >
                         {ru.attemptStatus[a.status]}
                       </span>
                     </td>
-                    <td className="whitespace-nowrap px-4 py-3 text-slate-900">
-                      <span className="font-semibold">{a.score ?? 0}%</span>{" "}
-                      <span className="text-xs text-slate-500">
+                    <td className="whitespace-nowrap px-4 py-3 text-[#111827]">
+                      <span className="font-semibold text-[#1A3270]">{a.score ?? 0}%</span>{" "}
+                      <span className="text-xs text-[#71717A]">
                         ({a.correct_count ?? 0}/{a.total_questions})
                       </span>
                     </td>
-                    <td className="whitespace-nowrap px-4 py-3 text-slate-600">
+                    <td className="whitespace-nowrap px-4 py-3 text-[#52525B]">
                       {formatDuration(a.time_spent_sec)}
                     </td>
                     <td className="whitespace-nowrap px-4 py-3 text-right">
                       <Link
                         href={`/attempts/${a.id}`}
-                        className="font-medium text-slate-900 underline hover:text-slate-700"
+                        className="ml-focus rounded font-medium text-[#1A3270] hover:underline"
                       >
                         {ru.progress.openReview}
                       </Link>
@@ -194,18 +194,18 @@ export default async function ProgressPage() {
 
       <section className="space-y-3">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h2 className="text-lg font-semibold text-slate-900">
+          <h2 className="text-lg font-semibold tracking-tight text-[#111827]">
             {ru.progress.mistakesTitle} ({mistakes.length})
           </h2>
           {mistakes.length > MAX_MISTAKES && (
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-[#71717A]">
               {ru.progress.mistakesLimitHint}
             </p>
           )}
         </div>
 
         {shownMistakes.length === 0 ? (
-          <p className="rounded-xl border border-slate-200 bg-slate-50 p-5 text-center text-sm text-slate-600">
+          <p className="rounded-xl border border-[#E4E4E7] bg-white p-5 text-center text-sm text-[#52525B]">
             {ru.progress.noMistakes}
           </p>
         ) : (
@@ -215,51 +215,51 @@ export default async function ProgressPage() {
               return (
                 <article
                   key={`${m.attempt_id}-${m.question_id}`}
-                  className="min-w-0 space-y-2 rounded-xl border border-slate-200 bg-white p-4"
+                  className="ml-card min-w-0 space-y-3 rounded-xl p-4 sm:p-5"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                     <div className="flex min-w-0 flex-wrap items-center gap-2">
                       {m.questions?.subject && (
-                        <span className="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 font-medium text-slate-700">
+                        <span className="rounded-md border border-[#E4E4E7] bg-[#F4F4F5] px-2 py-0.5 font-medium text-[#111827]">
                           {ru.subjects[m.questions.subject]}
                         </span>
                       )}
                       {m.topic_snapshot && (
-                        <span className="max-w-full break-words rounded-full border border-slate-200 px-2.5 py-0.5 text-slate-600">
+                        <span className="max-w-full break-words rounded-md border border-[#E4E4E7] px-2 py-0.5 text-[#52525B]">
                           {m.topic_snapshot}
                         </span>
                       )}
-                      <span className="text-slate-500">
+                      <span className="text-[#71717A]">
                         {attempt?.mocks?.title ?? "—"} ·{" "}
                         {formatDate(attempt?.submitted_at ?? attempt?.started_at ?? null)}
                       </span>
                     </div>
                     <Link
                       href={`/attempts/${m.attempt_id}?filter=wrong`}
-                      className="font-medium text-slate-900 underline hover:text-slate-700"
+                      className="ml-focus rounded font-medium text-[#1A3270] hover:underline"
                     >
                       {ru.progress.openReview}
                     </Link>
                   </div>
 
-                  <div className="text-sm text-slate-900">
+                  <div className="text-[15px] leading-relaxed text-[#111827] sm:text-base">
                     {m.questions?.prompt_en ? (
                       <MathText text={m.questions.prompt_en} />
                     ) : (
-                      <span className="italic text-slate-500">
+                      <span className="italic text-[#71717A]">
                         {ru.progress.deletedQuestionHint}
                       </span>
                     )}
                   </div>
 
-                  <div className="flex flex-wrap gap-3 text-xs">
-                    <span className="rounded-md bg-rose-50 px-2 py-1 text-rose-800">
+                  <div className="flex flex-wrap gap-2 text-xs">
+                    <span className="rounded-md border border-red-200 bg-red-50 px-2.5 py-1 text-red-800">
                       {ru.progress.yourAnswerLabel}:{" "}
                       <strong>
                         {m.selected_option ?? ru.progress.unansweredLabel}
                       </strong>
                     </span>
-                    <span className="rounded-md bg-emerald-50 px-2 py-1 text-emerald-800">
+                    <span className="rounded-md border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-emerald-800">
                       {ru.progress.correctAnswerLabel}:{" "}
                       <strong>{m.correct_option_snapshot ?? "—"}</strong>
                     </span>

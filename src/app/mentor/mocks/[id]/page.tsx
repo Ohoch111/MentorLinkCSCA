@@ -48,15 +48,15 @@ export default async function EditMockPage({
   const questions = (qData ?? []) as SelectableQuestion[];
 
   return (
-    <main className="mx-auto max-w-4xl space-y-6 px-4 py-8">
-      <header className="space-y-1 border-b border-slate-200 pb-4">
+    <main className="mx-auto max-w-4xl space-y-6 px-4 py-6 sm:py-8">
+      <header className="space-y-1 border-b border-[#E4E4E7] pb-4">
         <Link
           href="/mentor/mocks"
-          className="text-sm text-slate-600 underline hover:text-slate-900"
+          className="ml-focus rounded text-sm font-medium text-[#1A3270] hover:underline"
         >
           ← {ru.mocks.title}
         </Link>
-        <h1 className="text-2xl font-bold tracking-tight">{ru.mocks.editTitle}</h1>
+        <h1 className="text-2xl font-bold tracking-tight text-[#111827]">{ru.mocks.editTitle}</h1>
       </header>
 
       <MockForm

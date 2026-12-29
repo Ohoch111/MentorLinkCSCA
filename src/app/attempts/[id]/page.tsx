@@ -52,12 +52,12 @@ export default async function AttemptReviewPage({
 
     return (
       <main className="mx-auto max-w-3xl space-y-4 px-4 py-12 text-center">
-        <p className="rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">
+        <p className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
           {ru.attempts.notFound}
         </p>
         <Link
           href="/dashboard"
-          className="inline-flex min-h-11 items-center rounded-lg border border-slate-300 px-4 py-2 text-sm text-slate-800 hover:bg-slate-50"
+          className="ml-btn-secondary inline-flex min-h-11 items-center rounded-lg px-4 py-2 text-sm font-medium"
         >
           {ru.exam.backToDashboard}
         </Link>
@@ -92,49 +92,49 @@ export default async function AttemptReviewPage({
 
   return (
     <main className="mx-auto max-w-3xl space-y-6 px-4 py-6 sm:py-8">
-      <div className="flex flex-wrap items-center gap-3 text-sm text-slate-600">
+      <div className="flex flex-wrap items-center gap-2 text-sm text-[#71717A]">
         {isStaffViewingOther ? (
           <>
-            <Link href="/mentor" className="underline hover:text-slate-900">
+            <Link href="/mentor" className="ml-focus rounded font-medium text-[#1A3270] hover:underline">
               {ru.nav.mentorPanel}
             </Link>
             <span>/</span>
             <Link
               href={`/mentor/students/${attempt.user_id}`}
-              className="underline hover:text-slate-900"
+              className="ml-focus rounded font-medium text-[#1A3270] hover:underline"
             >
               {ru.attempts.backToStudent}
             </Link>
           </>
         ) : (
           <>
-            <Link href="/dashboard" className="underline hover:text-slate-900">
+            <Link href="/dashboard" className="ml-focus rounded font-medium text-[#1A3270] hover:underline">
               {ru.exam.backToDashboard}
             </Link>
             <span>/</span>
-            <Link href="/progress" className="underline hover:text-slate-900">
+            <Link href="/progress" className="ml-focus rounded font-medium text-[#1A3270] hover:underline">
               {ru.attempts.backToProgress}
             </Link>
           </>
         )}
       </div>
 
-      <section className="space-y-4 rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+      <section className="ml-card space-y-4 rounded-xl p-4 sm:p-6">
         <div className="flex flex-wrap items-start justify-between gap-2">
           <div className="min-w-0 space-y-1">
-            <h1 className="break-words text-xl font-bold tracking-tight text-slate-900">
+            <h1 className="break-words text-xl font-bold tracking-tight text-[#111827]">
               {mockData?.title ?? ru.attempts.title}
             </h1>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-[#71717A]">
               {ru.attempts.dateLabel}:{" "}
               {formatDate(attempt.submitted_at ?? attempt.started_at)}
             </p>
           </div>
           <span
-            className={`shrink-0 rounded-full px-2.5 py-0.5 text-xs font-medium ${
+            className={`shrink-0 rounded-md border px-2.5 py-0.5 text-xs font-medium ${
               attempt.status === "expired"
-                ? "bg-amber-50 text-amber-800"
-                : "bg-emerald-50 text-emerald-700"
+                ? "border-amber-200 bg-amber-50 text-amber-800"
+                : "border-emerald-200 bg-emerald-50 text-emerald-700"
             }`}
           >
             {ru.attemptStatus[attempt.status]}
@@ -142,23 +142,23 @@ export default async function AttemptReviewPage({
         </div>
 
         <div className="grid grid-cols-3 gap-2 text-center sm:gap-3">
-          <div className="min-w-0 rounded-lg bg-slate-50 p-2.5 sm:p-3">
-            <p className="text-lg font-bold text-slate-900 sm:text-2xl">
+          <div className="min-w-0 rounded-lg border border-[#CBD6EC] bg-[#EEF2FA] p-2.5 sm:p-3.5">
+            <p className="text-lg font-bold text-[#1A3270] sm:text-2xl">
               {attempt.score ?? 0}%
             </p>
-            <p className="text-[11px] text-slate-500">{ru.approxScoreLabel}</p>
+            <p className="text-[11px] text-[#52525B]">{ru.approxScoreLabel}</p>
           </div>
-          <div className="min-w-0 rounded-lg bg-slate-50 p-2.5 sm:p-3">
-            <p className="text-lg font-bold text-slate-900 sm:text-2xl">
+          <div className="min-w-0 rounded-lg border border-[#E4E4E7] bg-[#FAFAFA] p-2.5 sm:p-3.5">
+            <p className="text-lg font-bold text-[#111827] sm:text-2xl">
               {attempt.correct_count ?? 0}/{attempt.total_questions}
             </p>
-            <p className="text-[11px] text-slate-500">{ru.exam.correctLabel}</p>
+            <p className="text-[11px] text-[#71717A]">{ru.exam.correctLabel}</p>
           </div>
-          <div className="min-w-0 rounded-lg bg-slate-50 p-2.5 sm:p-3">
-            <p className="text-sm font-semibold text-slate-900 sm:text-base">
+          <div className="min-w-0 rounded-lg border border-[#E4E4E7] bg-[#FAFAFA] p-2.5 sm:p-3.5">
+            <p className="text-sm font-semibold text-[#111827] sm:text-base">
               {formatDuration(attempt.time_spent_sec)}
             </p>
-            <p className="text-[11px] text-slate-500">
+            <p className="text-[11px] text-[#71717A]">
               {ru.exam.timeSpentLabel}
             </p>
           </div>
@@ -168,20 +168,20 @@ export default async function AttemptReviewPage({
       <div className="flex flex-wrap items-center gap-2 text-sm">
         <Link
           href={`/attempts/${id}`}
-          className={`inline-flex min-h-10 items-center rounded-lg border px-3.5 py-1.5 font-medium transition ${
+          className={`ml-focus inline-flex min-h-10 items-center rounded-lg border px-3.5 py-1.5 font-medium transition ${
             !wrongOnly
-              ? "border-slate-900 bg-slate-900 text-white"
-              : "border-slate-300 bg-white text-slate-700 hover:bg-slate-50"
+              ? "border-[#1A3270] bg-[#1A3270] text-white"
+              : "border-[#D4D4D8] bg-white text-[#52525B] hover:bg-[#F4F4F5]"
           }`}
         >
           {ru.attempts.filterAll} ({items.length})
         </Link>
         <Link
           href={`/attempts/${id}?filter=wrong`}
-          className={`inline-flex min-h-10 items-center rounded-lg border px-3.5 py-1.5 font-medium transition ${
+          className={`ml-focus inline-flex min-h-10 items-center rounded-lg border px-3.5 py-1.5 font-medium transition ${
             wrongOnly
-              ? "border-rose-700 bg-rose-700 text-white"
-              : "border-slate-300 bg-white text-slate-700 hover:bg-slate-50"
+              ? "border-red-600 bg-red-600 text-white"
+              : "border-[#D4D4D8] bg-white text-[#52525B] hover:bg-[#F4F4F5]"
           }`}
         >
           {ru.attempts.filterWrongOnly} ({wrongItems.length})
@@ -190,7 +190,7 @@ export default async function AttemptReviewPage({
 
       <section className="space-y-4">
         {items.length === 0 ? (
-          <p className="rounded-xl border border-slate-200 bg-slate-50 p-6 text-center text-sm text-slate-600">
+          <p className="rounded-xl border border-[#E4E4E7] bg-white p-6 text-center text-sm text-[#52525B]">
             {ru.attempts.noItems}
           </p>
         ) : visibleItems.length === 0 ? (

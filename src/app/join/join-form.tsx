@@ -14,7 +14,7 @@ export function JoinForm() {
       <div>
         <label
           htmlFor="code"
-          className="mb-1 block text-sm font-medium text-slate-700"
+          className="mb-1.5 block text-sm font-medium text-[#111827]"
         >
           {ru.join.codeLabel}
         </label>
@@ -24,17 +24,17 @@ export function JoinForm() {
           type="text"
           required
           placeholder={ru.join.codePlaceholder}
-          className="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm uppercase tracking-wider outline-none focus:border-slate-900"
+          className="ml-input w-full rounded-lg border border-[#D4D4D8] bg-white px-3.5 py-2.5 font-mono text-sm uppercase tracking-wider text-[#111827] placeholder:text-[#A1A1AA]"
         />
       </div>
 
       {state.error && (
-        <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">
+        <p className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">
           {state.error}
         </p>
       )}
       {state.success && (
-        <p className="rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-700">
+        <p className="rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm text-emerald-700">
           {state.success}
         </p>
       )}
@@ -42,7 +42,7 @@ export function JoinForm() {
       <button
         type="submit"
         disabled={pending}
-        className="w-full rounded-lg bg-slate-900 px-4 py-3 text-sm font-medium text-white hover:bg-slate-800 disabled:opacity-60"
+        className="ml-btn-primary min-h-11 w-full rounded-lg px-4 py-2.5 text-sm font-medium disabled:opacity-60"
       >
         {pending ? ru.auth.loading : ru.buttons.join}
       </button>

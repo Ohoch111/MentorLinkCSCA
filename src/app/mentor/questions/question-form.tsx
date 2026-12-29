@@ -164,16 +164,16 @@ export function QuestionForm({ initial, userId }: QuestionFormProps) {
 
   return (
     <div className="grid gap-6 lg:grid-cols-2">
-      <form onSubmit={handleSubmit} className="min-w-0 space-y-4">
+      <form onSubmit={handleSubmit} className="ml-card min-w-0 space-y-4 rounded-xl p-4 sm:p-5">
         {error && (
-          <p className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-sm text-rose-700">
+          <p className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">
             {error}
           </p>
         )}
 
         <div className="grid gap-3 sm:grid-cols-2">
-          <label className="block space-y-1 text-sm">
-            <span className="font-medium text-slate-700">{ru.questions.subjectLabel}</span>
+          <label className="block space-y-1.5 text-sm">
+            <span className="font-medium text-[#111827]">{ru.questions.subjectLabel}</span>
             <select
               value={subject}
               onChange={(e) => {
@@ -183,19 +183,19 @@ export function QuestionForm({ initial, userId }: QuestionFormProps) {
                   setTopic("");
                 }
               }}
-              className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2"
+              className="ml-input w-full rounded-lg border border-[#D4D4D8] bg-white px-3 py-2 text-sm text-[#111827]"
             >
               <option value="math">{ru.subjects.math}</option>
               <option value="physics">{ru.subjects.physics}</option>
             </select>
           </label>
 
-          <label className="block space-y-1 text-sm">
-            <span className="font-medium text-slate-700">{ru.questions.difficultyLabel}</span>
+          <label className="block space-y-1.5 text-sm">
+            <span className="font-medium text-[#111827]">{ru.questions.difficultyLabel}</span>
             <select
               value={difficulty}
               onChange={(e) => setDifficulty(e.target.value as DifficultyType)}
-              className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2"
+              className="ml-input w-full rounded-lg border border-[#D4D4D8] bg-white px-3 py-2 text-sm text-[#111827]"
             >
               <option value="easy">{ru.difficulty.easy}</option>
               <option value="medium">{ru.difficulty.medium}</option>
@@ -204,13 +204,13 @@ export function QuestionForm({ initial, userId }: QuestionFormProps) {
           </label>
         </div>
 
-        <label className="block space-y-1 text-sm">
-          <span className="font-medium text-slate-700">{ru.questions.topicLabel}</span>
+        <label className="block space-y-1.5 text-sm">
+          <span className="font-medium text-[#111827]">{ru.questions.topicLabel}</span>
           <select
             required
             value={topic}
             onChange={(e) => setTopic(e.target.value)}
-            className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2"
+            className="ml-input w-full rounded-lg border border-[#D4D4D8] bg-white px-3 py-2 text-sm text-[#111827]"
           >
             <option value="">{ru.questions.topicSelectPlaceholder}</option>
             {topic && !knownTopics.includes(topic) && (
@@ -228,34 +228,34 @@ export function QuestionForm({ initial, userId }: QuestionFormProps) {
           </select>
         </label>
 
-        <label className="block space-y-1 text-sm">
-          <span className="font-medium text-slate-700">{ru.questions.promptLabel}</span>
+        <label className="block space-y-1.5 text-sm">
+          <span className="font-medium text-[#111827]">{ru.questions.promptLabel}</span>
           <textarea
             required
             rows={4}
             value={prompt}
             onChange={(e) => setPrompt(e.target.value)}
             placeholder={ru.questions.promptPlaceholder}
-            className="w-full rounded-lg border border-slate-300 px-3 py-2 font-mono text-sm"
+            className="ml-input w-full rounded-lg border border-[#D4D4D8] bg-white px-3 py-2 font-mono text-sm text-[#111827] placeholder:text-[#A1A1AA]"
           />
         </label>
 
-        <div className="space-y-1 text-sm">
-          <span className="font-medium text-slate-700">{ru.questions.imageLabel}</span>
+        <div className="space-y-1.5 text-sm">
+          <span className="font-medium text-[#111827]">{ru.questions.imageLabel}</span>
           <input
             type="file"
             accept="image/png,image/jpeg,image/webp"
             disabled={uploading}
             onChange={handleImageChange}
-            className="block w-full text-sm text-slate-600 file:mr-3 file:rounded-lg file:border file:border-slate-300 file:bg-white file:px-3 file:py-1.5 file:text-sm file:font-medium hover:file:bg-slate-50"
+            className="block w-full text-sm text-[#52525B] file:mr-3 file:rounded-lg file:border file:border-[#D4D4D8] file:bg-white file:px-3 file:py-1.5 file:text-sm file:font-medium file:text-[#111827] hover:file:bg-[#F4F4F5]"
           />
-          <p className="text-xs text-slate-500">{ru.questions.imageHint}</p>
-          {uploading && <p className="text-xs text-slate-600">{ru.questions.imageUploading}</p>}
+          <p className="text-xs text-[#71717A]">{ru.questions.imageHint}</p>
+          {uploading && <p className="text-xs text-[#1A3270]">{ru.questions.imageUploading}</p>}
           {imageUrl && (
             <button
               type="button"
               onClick={() => setImageUrl(null)}
-              className="text-xs text-rose-600 underline hover:text-rose-800"
+              className="ml-focus rounded text-xs font-medium text-red-700 hover:underline"
             >
               {ru.questions.imageRemove}
             </button>
@@ -265,25 +265,25 @@ export function QuestionForm({ initial, userId }: QuestionFormProps) {
         <div className="space-y-2">
           {OPTION_KEYS.map((key) => (
             <label key={key} className="flex items-center gap-2 text-sm">
-              <span className="w-6 shrink-0 font-semibold text-slate-700">{key}</span>
+              <span className="w-6 shrink-0 font-mono font-semibold text-[#1A3270]">{key}</span>
               <input
                 type="text"
                 required
                 value={optionsMap[key]}
                 onChange={(e) => optionSetters[key](e.target.value)}
                 placeholder={`${ru.questions.optionLabel} ${key}`}
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 font-mono text-sm"
+                className="ml-input w-full rounded-lg border border-[#D4D4D8] bg-white px-3 py-2 font-mono text-sm text-[#111827] placeholder:text-[#A1A1AA]"
               />
             </label>
           ))}
         </div>
 
-        <label className="block space-y-1 text-sm">
-          <span className="font-medium text-slate-700">{ru.questions.correctOptionLabel}</span>
+        <label className="block space-y-1.5 text-sm">
+          <span className="font-medium text-[#111827]">{ru.questions.correctOptionLabel}</span>
           <select
             value={correctOption}
             onChange={(e) => setCorrectOption(e.target.value as OptionKey)}
-            className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2"
+            className="ml-input w-full rounded-lg border border-[#D4D4D8] bg-white px-3 py-2 text-sm text-[#111827]"
           >
             {OPTION_KEYS.map((key) => (
               <option key={key} value={key}>
@@ -293,14 +293,14 @@ export function QuestionForm({ initial, userId }: QuestionFormProps) {
           </select>
         </label>
 
-        <label className="block space-y-1 text-sm">
-          <span className="font-medium text-slate-700">{ru.questions.explanationLabel}</span>
+        <label className="block space-y-1.5 text-sm">
+          <span className="font-medium text-[#111827]">{ru.questions.explanationLabel}</span>
           <textarea
             rows={3}
             value={explanation}
             onChange={(e) => setExplanation(e.target.value)}
             placeholder={ru.questions.explanationPlaceholder}
-            className="w-full rounded-lg border border-slate-300 px-3 py-2 font-mono text-sm"
+            className="ml-input w-full rounded-lg border border-[#D4D4D8] bg-white px-3 py-2 font-mono text-sm text-[#111827] placeholder:text-[#A1A1AA]"
           />
         </label>
 
@@ -308,13 +308,13 @@ export function QuestionForm({ initial, userId }: QuestionFormProps) {
           <button
             type="submit"
             disabled={saving || uploading}
-            className="rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-800 disabled:opacity-60"
+            className="ml-btn-primary min-h-11 rounded-lg px-5 py-2 text-sm font-medium disabled:opacity-60"
           >
             {saving ? ru.questions.saving : ru.buttons.save}
           </button>
           <Link
             href="/mentor/questions"
-            className="rounded-lg border border-slate-300 px-4 py-2 text-sm text-slate-700 hover:bg-slate-50"
+            className="ml-btn-secondary inline-flex min-h-11 items-center rounded-lg px-4 py-2 text-sm font-medium"
           >
             {ru.buttons.cancel}
           </Link>
@@ -322,7 +322,7 @@ export function QuestionForm({ initial, userId }: QuestionFormProps) {
       </form>
 
       <aside className="min-w-0 space-y-2 lg:sticky lg:top-6 lg:self-start">
-        <h2 className="text-sm font-semibold text-slate-700">
+        <h2 className="text-sm font-semibold text-[#52525B]">
           {ru.questions.previewTitle}
         </h2>
         <QuestionCard

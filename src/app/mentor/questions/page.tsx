@@ -49,30 +49,30 @@ export default async function MentorQuestionsPage({ searchParams }: QuestionsPag
   const questions = (data ?? []) as QuestionRow[];
 
   return (
-    <main className="mx-auto max-w-5xl space-y-6 px-4 py-8">
-      <header className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-4">
+    <main className="mx-auto max-w-5xl space-y-6 px-4 py-6 sm:py-8">
+      <header className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E4E4E7] pb-4">
         <div className="space-y-1">
-          <div className="flex flex-wrap items-center gap-3 text-sm text-slate-600">
-            <Link href="/mentor" className="underline hover:text-slate-900">
+          <div className="flex flex-wrap items-center gap-2 text-sm text-[#71717A]">
+            <Link href="/mentor" className="ml-focus rounded font-medium text-[#1A3270] hover:underline">
               {ru.nav.mentorPanel}
             </Link>
             <span>/</span>
-            <Link href="/mentor/mocks" className="underline hover:text-slate-900">
+            <Link href="/mentor/mocks" className="ml-focus rounded font-medium text-[#1A3270] hover:underline">
               {ru.nav.mocks}
             </Link>
           </div>
-          <h1 className="text-2xl font-bold tracking-tight">{ru.questions.title}</h1>
+          <h1 className="text-2xl font-bold tracking-tight text-[#111827]">{ru.questions.title}</h1>
         </div>
         <Link
           href="/mentor/questions/new"
-          className="rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-800"
+          className="ml-btn-primary inline-flex min-h-10 items-center rounded-lg px-4 py-2 text-sm font-medium"
         >
           {ru.questions.createButton}
         </Link>
       </header>
 
       {params.error && (
-        <p className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-sm text-rose-700">
+        <p className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">
           {params.error}
         </p>
       )}
@@ -85,7 +85,7 @@ export default async function MentorQuestionsPage({ searchParams }: QuestionsPag
       />
 
       {questions.length === 0 ? (
-        <p className="rounded-xl border border-slate-200 p-6 text-center text-sm text-slate-600">
+        <p className="rounded-xl border border-[#E4E4E7] bg-white p-6 text-center text-sm text-[#52525B]">
           {ru.questions.empty}
         </p>
       ) : (
@@ -97,30 +97,30 @@ export default async function MentorQuestionsPage({ searchParams }: QuestionsPag
             return (
               <article
                 key={q.id}
-                className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-white p-4 sm:flex-row sm:items-start sm:justify-between"
+                className="ml-card flex flex-col gap-3 rounded-xl p-4 sm:flex-row sm:items-start sm:justify-between sm:p-5"
               >
                 <div className="min-w-0 flex-1 space-y-2">
                   <div className="flex flex-wrap items-center gap-2 text-xs">
-                    <span className="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 font-medium text-slate-700">
+                    <span className="rounded-md border border-[#E4E4E7] bg-[#F4F4F5] px-2 py-0.5 font-medium text-[#111827]">
                       {ru.subjects[q.subject]}
                     </span>
-                    <span className="max-w-full break-words rounded-full border border-slate-200 px-2.5 py-0.5 text-slate-600">
+                    <span className="max-w-full break-words rounded-md border border-[#E4E4E7] px-2 py-0.5 text-[#52525B]">
                       {q.topic}
                     </span>
-                    <span className="rounded-full border border-slate-200 px-2.5 py-0.5 text-slate-600">
+                    <span className="rounded-md border border-[#E4E4E7] px-2 py-0.5 text-[#52525B]">
                       {ru.difficulty[q.difficulty]}
                     </span>
                     <span
-                      className={`rounded-full px-2 py-0.5 font-medium ${
+                      className={`rounded-md border px-2 py-0.5 font-medium ${
                         isMine
-                          ? "bg-blue-50 text-blue-700"
-                          : "bg-slate-100 text-slate-600"
+                          ? "border-[#CBD6EC] bg-[#EEF2FA] text-[#1A3270]"
+                          : "border-[#E4E4E7] bg-[#F4F4F5] text-[#52525B]"
                       }`}
                     >
                       {isMine ? ru.questions.mineBadge : ru.questions.otherAuthorBadge}
                     </span>
                   </div>
-                  <div className="line-clamp-3 text-sm text-slate-900">
+                  <div className="line-clamp-3 text-[15px] leading-relaxed text-[#111827]">
                     <MathText text={q.prompt_en} />
                   </div>
                 </div>
@@ -128,7 +128,7 @@ export default async function MentorQuestionsPage({ searchParams }: QuestionsPag
                 <div className="flex shrink-0 flex-wrap items-center gap-2 text-sm">
                   <Link
                     href={`/mentor/questions/${q.id}`}
-                    className="rounded-lg border border-slate-300 px-3 py-1.5 hover:bg-slate-50"
+                    className="ml-btn-secondary inline-flex min-h-9 items-center rounded-lg px-3 py-1.5 font-medium"
                   >
                     {canEdit ? ru.buttons.edit : ru.questions.viewTitle}
                   </Link>
@@ -138,7 +138,7 @@ export default async function MentorQuestionsPage({ searchParams }: QuestionsPag
                       <input type="hidden" name="id" value={q.id} />
                       <button
                         type="submit"
-                        className="rounded-lg border border-slate-300 px-3 py-1.5 hover:bg-slate-50"
+                        className="ml-btn-secondary min-h-9 rounded-lg px-3 py-1.5 font-medium"
                       >
                         {ru.buttons.duplicate}
                       </button>
@@ -150,7 +150,7 @@ export default async function MentorQuestionsPage({ searchParams }: QuestionsPag
                       <input type="hidden" name="id" value={q.id} />
                       <button
                         type="submit"
-                        className="rounded-lg border border-rose-200 px-3 py-1.5 text-rose-700 hover:bg-rose-50"
+                        className="ml-focus min-h-9 rounded-lg border border-red-200 bg-white px-3 py-1.5 font-medium text-red-700 hover:bg-red-50"
                       >
                         {ru.buttons.delete}
                       </button>

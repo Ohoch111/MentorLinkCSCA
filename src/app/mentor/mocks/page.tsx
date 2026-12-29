@@ -26,36 +26,36 @@ export default async function MentorMocksPage({
   const mocks = (data ?? []) as MockRow[];
 
   return (
-    <main className="mx-auto max-w-5xl space-y-6 px-4 py-8">
-      <header className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-4">
+    <main className="mx-auto max-w-5xl space-y-6 px-4 py-6 sm:py-8">
+      <header className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E4E4E7] pb-4">
         <div className="space-y-1">
-          <div className="flex flex-wrap items-center gap-3 text-sm text-slate-600">
-            <Link href="/mentor" className="underline hover:text-slate-900">
+          <div className="flex flex-wrap items-center gap-2 text-sm text-[#71717A]">
+            <Link href="/mentor" className="ml-focus rounded font-medium text-[#1A3270] hover:underline">
               {ru.nav.mentorPanel}
             </Link>
             <span>/</span>
-            <Link href="/mentor/questions" className="underline hover:text-slate-900">
+            <Link href="/mentor/questions" className="ml-focus rounded font-medium text-[#1A3270] hover:underline">
               {ru.nav.questions}
             </Link>
           </div>
-          <h1 className="text-2xl font-bold tracking-tight">{ru.mocks.title}</h1>
+          <h1 className="text-2xl font-bold tracking-tight text-[#111827]">{ru.mocks.title}</h1>
         </div>
         <Link
           href="/mentor/mocks/new"
-          className="rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-800"
+          className="ml-btn-primary inline-flex min-h-10 items-center rounded-lg px-4 py-2 text-sm font-medium"
         >
           {ru.mocks.createButton}
         </Link>
       </header>
 
       {params.error && (
-        <p className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-sm text-rose-700">
+        <p className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">
           {params.error}
         </p>
       )}
 
       {mocks.length === 0 ? (
-        <p className="rounded-xl border border-slate-200 p-6 text-center text-sm text-slate-600">
+        <p className="rounded-xl border border-[#E4E4E7] bg-white p-6 text-center text-sm text-[#52525B]">
           {ru.mocks.empty}
         </p>
       ) : (
@@ -67,29 +67,29 @@ export default async function MentorMocksPage({
             return (
               <article
                 key={mock.id}
-                className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-white p-4 sm:flex-row sm:items-center sm:justify-between"
+                className="ml-card flex flex-col gap-3 rounded-xl p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5"
               >
                 <div className="min-w-0 space-y-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    <h2 className="break-words text-base font-semibold text-slate-900">
+                    <h2 className="break-words text-base font-semibold text-[#111827]">
                       {mock.title}
                     </h2>
                     <span
-                      className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${
+                      className={`rounded-md border px-2 py-0.5 text-xs font-medium ${
                         mock.is_published
-                          ? "bg-emerald-50 text-emerald-700"
-                          : "bg-slate-100 text-slate-600"
+                          ? "border-emerald-200 bg-emerald-50 text-emerald-700"
+                          : "border-[#E4E4E7] bg-[#F4F4F5] text-[#52525B]"
                       }`}
                     >
                       {mock.is_published
                         ? ru.mocks.publishedBadge
                         : ru.mocks.draftBadge}
                     </span>
-                    <span className="rounded-full bg-blue-50 px-2 py-0.5 text-xs font-medium text-blue-700">
+                    <span className="rounded-md border border-[#CBD6EC] bg-[#EEF2FA] px-2 py-0.5 text-xs font-medium text-[#1A3270]">
                       {isMine ? ru.mocks.mineBadge : ru.mocks.otherAuthorBadge}
                     </span>
                   </div>
-                  <p className="text-sm text-slate-600">
+                  <p className="text-sm text-[#52525B]">
                     {ru.subjects[mock.subject]} · {mock.question_count}{" "}
                     {ru.mocks.questionCountSuffix} · {mock.duration_minutes}{" "}
                     {ru.mocks.minutesSuffix}
@@ -107,7 +107,7 @@ export default async function MentorMocksPage({
                       />
                       <button
                         type="submit"
-                        className="rounded-lg border border-slate-300 px-3 py-1.5 hover:bg-slate-50"
+                        className="ml-btn-secondary min-h-9 rounded-lg px-3 py-1.5 font-medium"
                       >
                         {mock.is_published
                           ? ru.mocks.unpublishButton
@@ -116,7 +116,7 @@ export default async function MentorMocksPage({
                     </form>
                     <Link
                       href={`/mentor/mocks/${mock.id}`}
-                      className="rounded-lg border border-slate-300 px-3 py-1.5 hover:bg-slate-50"
+                      className="ml-btn-secondary inline-flex min-h-9 items-center rounded-lg px-3 py-1.5 font-medium"
                     >
                       {ru.buttons.edit}
                     </Link>
@@ -124,7 +124,7 @@ export default async function MentorMocksPage({
                       <input type="hidden" name="id" value={mock.id} />
                       <button
                         type="submit"
-                        className="rounded-lg border border-rose-200 px-3 py-1.5 text-rose-700 hover:bg-rose-50"
+                        className="ml-focus min-h-9 rounded-lg border border-red-200 bg-white px-3 py-1.5 font-medium text-red-700 hover:bg-red-50"
                       >
                         {ru.buttons.delete}
                       </button>

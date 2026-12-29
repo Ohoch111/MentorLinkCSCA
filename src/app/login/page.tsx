@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
+import { BrandLogo } from "@/components/BrandLogo";
 import { createClient } from "@/lib/supabase/client";
 import { ru } from "@/lib/i18n/ru";
 
@@ -76,30 +77,33 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="mx-auto flex min-h-screen max-w-md flex-col justify-center px-4 py-10">
-      <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-        <h1 className="text-2xl font-bold tracking-tight">{ru.auth.title}</h1>
-        <p className="mt-1 text-sm text-slate-600">{ru.auth.subtitle}</p>
+    <main className="mx-auto flex min-h-screen max-w-md flex-col justify-center px-4 py-8 sm:py-12">
+      <div className="ml-card rounded-xl p-5 sm:p-8">
+        <div className="mb-6">
+          <BrandLogo subtitle={ru.tagline} />
+        </div>
+        <h1 className="text-2xl font-bold tracking-tight text-[#111827]">{ru.auth.title}</h1>
+        <p className="mt-1 text-sm text-[#52525B]">{ru.auth.subtitle}</p>
 
         <button
           type="button"
           onClick={handleGoogleLogin}
           disabled={loading}
-          className="mt-6 flex w-full items-center justify-center rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm font-medium text-slate-800 hover:bg-slate-50 disabled:opacity-60"
+          className="ml-btn-secondary mt-6 flex min-h-11 w-full items-center justify-center rounded-lg px-4 py-2.5 text-sm font-medium disabled:opacity-60"
         >
           {ru.buttons.loginWithGoogle}
         </button>
 
-        <div className="my-5 flex items-center gap-3 text-xs text-slate-400">
-          <div className="h-px flex-1 bg-slate-200" />
+        <div className="my-5 flex items-center gap-3 text-xs text-[#71717A]">
+          <div className="h-px flex-1 bg-[#E4E4E7]" />
           <span>{ru.auth.or}</span>
-          <div className="h-px flex-1 bg-slate-200" />
+          <div className="h-px flex-1 bg-[#E4E4E7]" />
         </div>
 
         <form onSubmit={handleEmailSubmit} className="space-y-4">
           {mode === "register" && (
             <div>
-              <label className="mb-1 block text-sm font-medium text-slate-700">
+              <label className="mb-1.5 block text-sm font-medium text-[#111827]">
                 {ru.auth.fullNameLabel}
               </label>
               <input
@@ -108,13 +112,13 @@ export default function LoginPage() {
                 onChange={(e) => setFullName(e.target.value)}
                 placeholder={ru.auth.fullNamePlaceholder}
                 required
-                className="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm outline-none focus:border-slate-900"
+                className="ml-input w-full rounded-lg border border-[#D4D4D8] bg-white px-3.5 py-2.5 text-sm text-[#111827] placeholder:text-[#A1A1AA]"
               />
             </div>
           )}
 
           <div>
-            <label className="mb-1 block text-sm font-medium text-slate-700">
+            <label className="mb-1.5 block text-sm font-medium text-[#111827]">
               {ru.auth.emailLabel}
             </label>
             <input
@@ -124,12 +128,12 @@ export default function LoginPage() {
               placeholder={ru.auth.emailPlaceholder}
               required
               autoComplete="email"
-              className="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm outline-none focus:border-slate-900"
+              className="ml-input w-full rounded-lg border border-[#D4D4D8] bg-white px-3.5 py-2.5 text-sm text-[#111827] placeholder:text-[#A1A1AA]"
             />
           </div>
 
           <div>
-            <label className="mb-1 block text-sm font-medium text-slate-700">
+            <label className="mb-1.5 block text-sm font-medium text-[#111827]">
               {ru.auth.passwordLabel}
             </label>
             <input
@@ -140,17 +144,17 @@ export default function LoginPage() {
               required
               minLength={6}
               autoComplete={mode === "login" ? "current-password" : "new-password"}
-              className="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm outline-none focus:border-slate-900"
+              className="ml-input w-full rounded-lg border border-[#D4D4D8] bg-white px-3.5 py-2.5 text-sm text-[#111827] placeholder:text-[#A1A1AA]"
             />
           </div>
 
           {error && (
-            <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">
+            <p className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">
               {error}
             </p>
           )}
           {notice && (
-            <p className="rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-700">
+            <p className="rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm text-emerald-700">
               {notice}
             </p>
           )}
@@ -158,7 +162,7 @@ export default function LoginPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full rounded-lg bg-slate-900 px-4 py-3 text-sm font-medium text-white hover:bg-slate-800 disabled:opacity-60"
+            className="ml-btn-primary min-h-11 w-full rounded-lg px-4 py-2.5 text-sm font-medium disabled:opacity-60"
           >
             {loading
               ? ru.auth.loading
@@ -175,7 +179,7 @@ export default function LoginPage() {
             setError(null);
             setNotice(null);
           }}
-          className="mt-4 w-full text-center text-sm text-slate-600 hover:text-slate-900"
+          className="ml-focus mt-4 w-full rounded-md py-1 text-center text-sm font-medium text-[#1A3270] hover:underline"
         >
           {mode === "login" ? ru.auth.switchToRegister : ru.auth.switchToLogin}
         </button>
