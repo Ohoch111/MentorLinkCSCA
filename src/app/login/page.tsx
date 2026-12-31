@@ -218,10 +218,7 @@ export default function LoginPage() {
           </button>
         </div>
 
-        <footer className="flex items-center justify-between text-[11px] text-[#64748B]">
-          <span>Математика · Физика</span>
-          <span>Астана, Казахстан</span>
-        </footer>
+        <div aria-hidden="true" />
       </section>
 
       {/* Right: Exact Astana animated scene */}

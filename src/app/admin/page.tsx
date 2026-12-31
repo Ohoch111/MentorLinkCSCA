@@ -41,11 +41,15 @@ export default async function AdminPage() {
 
   const groupNameById = new Map((groups ?? []).map((g) => [g.id, g.name]));
   const activeInvitesCount = (invites ?? []).filter((i) => i.is_active).length;
+  const myGroupNames = (members ?? [])
+    .filter((m) => m.user_id === user.id)
+    .map((m) => groupNameById.get(m.group_id))
+    .filter((name): name is string => Boolean(name));
 
   return (
     <div className="min-h-screen bg-[#F8FAFC]">
       <PageHero
-        eyebrow="MentorLink · Владелец"
+        eyebrow={myGroupNames.length > 0 ? myGroupNames.join(", ") : "MentorLink"}
         title={ru.admin.title}
         subtitle={ru.admin.subtitle}
         badges={

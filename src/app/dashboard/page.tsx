@@ -49,7 +49,7 @@ export default async function DashboardPage() {
   } = await supabase.auth.getUser();
   if (!user) redirect("/login");
 
-  const [{ data: profile }, { data: mocksData }, { data: attemptsData }] =
+  const [{ data: profile }, { data: mocksData }, { data: attemptsData }, { data: membershipsData }] =
     await Promise.all([
       supabase
         .from("profiles")
@@ -66,11 +66,18 @@ export default async function DashboardPage() {
         .select("id, mock_id, status, score, started_at, expires_at")
         .eq("user_id", user.id)
         .order("started_at", { ascending: false }),
+      supabase
+        .from("group_members")
+        .select("groups(name)")
+        .eq("user_id", user.id),
     ]);
 
   const role = (profile?.role ?? "student") as keyof typeof ru.roles;
   const firstName = getFirstName(profile?.full_name, profile?.email ?? user.email);
   const avatarLetter = firstName.charAt(0).toUpperCase();
+  const groupNames = ((membershipsData ?? []) as unknown as { groups: { name: string } | null }[])
+    .map((m) => m.groups?.name?.trim())
+    .filter((name): name is string => Boolean(name));
 
   const mocks = (mocksData ?? []) as MockRow[];
   const attempts = (attemptsData ?? []) as AttemptSummary[];
@@ -126,9 +133,11 @@ export default async function DashboardPage() {
             </span>
 
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center rounded-full border border-white/25 bg-white/10 px-3 py-1 text-xs font-medium text-white/95 backdrop-blur-sm">
-                {ru.roles[role]}
-              </span>
+              {groupNames.length > 0 && (
+                <span className="inline-flex items-center rounded-full border border-white/25 bg-white/10 px-3 py-1 text-xs font-medium text-white/95 backdrop-blur-sm">
+                  {groupNames.join(", ")}
+                </span>
+              )}
               <span
                 className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/30 bg-white/15 text-xs font-bold text-white backdrop-blur-sm"
                 aria-hidden="true"

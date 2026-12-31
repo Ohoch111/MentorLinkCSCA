@@ -44,7 +44,7 @@ export default async function MentorPage({ searchParams }: MentorPageProps) {
   const selectedGroupId = (params.group ?? "").trim();
   const selectedMockId = (params.mock ?? "").trim();
 
-  const [{ data: groupsRaw }, { data: mocksRaw }, { data: studentsRaw }] =
+  const [{ data: groupsRaw }, { data: mocksRaw }, { data: studentsRaw }, { data: myMembershipsRaw }] =
     await Promise.all([
       supabase.from("groups").select("id, name").order("name", { ascending: true }),
       supabase
@@ -56,7 +56,15 @@ export default async function MentorPage({ searchParams }: MentorPageProps) {
         .select("id, email, full_name")
         .eq("role", "student")
         .order("full_name", { ascending: true }),
+      supabase
+        .from("group_members")
+        .select("groups(name)")
+        .eq("user_id", ctx.user.id),
     ]);
+
+  const myGroupNames = ((myMembershipsRaw ?? []) as unknown as { groups: { name: string } | null }[])
+    .map((m) => m.groups?.name?.trim())
+    .filter((name): name is string => Boolean(name));
 
   const groups = (groupsRaw ?? []) as GroupRow[];
   const mocks = (mocksRaw ?? []) as MockOption[];
@@ -119,7 +127,7 @@ export default async function MentorPage({ searchParams }: MentorPageProps) {
   return (
     <div className="min-h-screen bg-[#F8FAFC]">
       <PageHero
-        eyebrow={`MentorLink · ${ru.roles[role]}`}
+        eyebrow={myGroupNames.length > 0 ? myGroupNames.join(", ") : "MentorLink"}
         title={ru.mentor.title}
         subtitle={`${ru.mentor.signedInAs}: ${email}`}
         badges={

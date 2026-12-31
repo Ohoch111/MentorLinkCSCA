@@ -282,11 +282,6 @@ export function AstanaScene() {
             ))}
           </g>
         </svg>
-
-        <div className="pointer-events-none absolute bottom-4 right-4 inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#08122C]/70 px-3 py-1.5 text-[11px] font-medium text-white/90 backdrop-blur-md">
-          <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#FDE68A]" />
-          <span>Астана · MentorLink CSCA</span>
-        </div>
       </div>
     </div>
   );
