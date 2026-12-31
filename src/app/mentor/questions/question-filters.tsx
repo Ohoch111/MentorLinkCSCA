@@ -51,13 +51,13 @@ export function QuestionFilters({
   }
 
   return (
-    <div className="ml-card grid gap-3 rounded-xl bg-[#FAFAFA] p-4 sm:grid-cols-2 lg:grid-cols-5">
+    <div className="ml-card grid gap-3 rounded-xl bg-[#F8FAFC] p-4 sm:grid-cols-2 lg:grid-cols-5">
       <select
         name="subject"
         aria-label={ru.questions.filterSubject}
         value={subject}
         onChange={(e) => updateFilters({ subject: e.target.value as "" | SubjectType })}
-        className="ml-input w-full min-w-0 rounded-lg border border-[#D4D4D8] bg-white px-3 py-2 text-sm text-[#111827]"
+        className="ml-input w-full min-w-0 rounded-lg border border-[#CBD5E1] bg-white px-3 py-2 text-sm text-[#0F172A]"
       >
         <option value="">{ru.questions.filterAllSubjects}</option>
         <option value="math">{ru.subjects.math}</option>
@@ -69,7 +69,7 @@ export function QuestionFilters({
         aria-label={ru.questions.filterTopic}
         value={topic}
         onChange={(e) => updateFilters({ topic: e.target.value })}
-        className="ml-input w-full min-w-0 rounded-lg border border-[#D4D4D8] bg-white px-3 py-2 text-sm text-[#111827]"
+        className="ml-input w-full min-w-0 rounded-lg border border-[#CBD5E1] bg-white px-3 py-2 text-sm text-[#0F172A]"
       >
         <option value="">{ru.questions.filterAllTopics}</option>
         {topic && !knownTopics.includes(topic) && (
@@ -91,7 +91,7 @@ export function QuestionFilters({
         aria-label={ru.questions.filterDifficulty}
         value={difficulty}
         onChange={(e) => updateFilters({ difficulty: e.target.value as "" | DifficultyType })}
-        className="ml-input w-full min-w-0 rounded-lg border border-[#D4D4D8] bg-white px-3 py-2 text-sm text-[#111827]"
+        className="ml-input w-full min-w-0 rounded-lg border border-[#CBD5E1] bg-white px-3 py-2 text-sm text-[#0F172A]"
       >
         <option value="">{ru.questions.filterAllDifficulties}</option>
         <option value="easy">{ru.difficulty.easy}</option>
@@ -104,7 +104,7 @@ export function QuestionFilters({
         aria-label={ru.questions.filterScopeAll}
         value={mineOnly ? "1" : ""}
         onChange={(e) => updateFilters({ mineOnly: e.target.value === "1" })}
-        className="ml-input w-full min-w-0 rounded-lg border border-[#D4D4D8] bg-white px-3 py-2 text-sm text-[#111827]"
+        className="ml-input w-full min-w-0 rounded-lg border border-[#CBD5E1] bg-white px-3 py-2 text-sm text-[#0F172A]"
       >
         <option value="">{ru.questions.filterScopeAll}</option>
         <option value="1">{ru.questions.filterScopeMine}</option>

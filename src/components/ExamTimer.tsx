@@ -54,12 +54,12 @@ export function ExamTimer({ expiresAt, serverNow, onExpire }: ExamTimerProps) {
   return (
     <span
       aria-live="off"
-      className={`inline-flex shrink-0 items-center rounded-md border px-2.5 py-1 font-mono text-sm font-semibold tabular-nums ${
+      className={`inline-flex shrink-0 items-center rounded-lg border px-2.5 py-1 font-mono text-sm font-semibold tabular-nums ${
         urgent
           ? "border-red-300 bg-red-50 text-red-700"
           : warning
           ? "border-amber-300 bg-amber-50 text-amber-800"
-          : "border-[#CBD6EC] bg-[#EEF2FA] text-[#1A3270]"
+          : "border-[#CBD6EC] bg-[#EEF2FA] text-[#1B3573]"
       }`}
     >
       {formatRemaining(remainingMs)}

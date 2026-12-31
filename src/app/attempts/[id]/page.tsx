@@ -92,40 +92,40 @@ export default async function AttemptReviewPage({
 
   return (
     <main className="mx-auto max-w-3xl space-y-6 px-4 py-6 sm:py-8">
-      <div className="flex flex-wrap items-center gap-2 text-sm text-[#71717A]">
+      <div className="flex flex-wrap items-center gap-2 text-sm text-[#64748B]">
         {isStaffViewingOther ? (
           <>
-            <Link href="/mentor" className="ml-focus rounded font-medium text-[#1A3270] hover:underline">
+            <Link href="/mentor" className="ml-focus rounded font-medium text-[#1B3573] hover:underline">
               {ru.nav.mentorPanel}
             </Link>
             <span>/</span>
             <Link
               href={`/mentor/students/${attempt.user_id}`}
-              className="ml-focus rounded font-medium text-[#1A3270] hover:underline"
+              className="ml-focus rounded font-medium text-[#1B3573] hover:underline"
             >
               {ru.attempts.backToStudent}
             </Link>
           </>
         ) : (
           <>
-            <Link href="/dashboard" className="ml-focus rounded font-medium text-[#1A3270] hover:underline">
+            <Link href="/dashboard" className="ml-focus rounded font-medium text-[#1B3573] hover:underline">
               {ru.exam.backToDashboard}
             </Link>
             <span>/</span>
-            <Link href="/progress" className="ml-focus rounded font-medium text-[#1A3270] hover:underline">
+            <Link href="/progress" className="ml-focus rounded font-medium text-[#1B3573] hover:underline">
               {ru.attempts.backToProgress}
             </Link>
           </>
         )}
       </div>
 
-      <section className="ml-card space-y-4 rounded-xl p-4 sm:p-6">
+      <section className="ml-card space-y-4 rounded-2xl p-5 sm:p-6">
         <div className="flex flex-wrap items-start justify-between gap-2">
           <div className="min-w-0 space-y-1">
-            <h1 className="break-words text-xl font-bold tracking-tight text-[#111827]">
+            <h1 className="break-words text-xl font-bold tracking-tight text-[#0F172A]">
               {mockData?.title ?? ru.attempts.title}
             </h1>
-            <p className="text-xs text-[#71717A]">
+            <p className="text-xs text-[#64748B]">
               {ru.attempts.dateLabel}:{" "}
               {formatDate(attempt.submitted_at ?? attempt.started_at)}
             </p>
@@ -143,22 +143,22 @@ export default async function AttemptReviewPage({
 
         <div className="grid grid-cols-3 gap-2 text-center sm:gap-3">
           <div className="min-w-0 rounded-lg border border-[#CBD6EC] bg-[#EEF2FA] p-2.5 sm:p-3.5">
-            <p className="text-lg font-bold text-[#1A3270] sm:text-2xl">
+            <p className="text-lg font-bold text-[#1B3573] sm:text-2xl">
               {attempt.score ?? 0}%
             </p>
-            <p className="text-[11px] text-[#52525B]">{ru.approxScoreLabel}</p>
+            <p className="text-[11px] text-[#64748B]">{ru.approxScoreLabel}</p>
           </div>
-          <div className="min-w-0 rounded-lg border border-[#E4E4E7] bg-[#FAFAFA] p-2.5 sm:p-3.5">
-            <p className="text-lg font-bold text-[#111827] sm:text-2xl">
+          <div className="min-w-0 rounded-lg border border-[#E5E9F2] bg-[#F8FAFC] p-2.5 sm:p-3.5">
+            <p className="text-lg font-bold text-[#0F172A] sm:text-2xl">
               {attempt.correct_count ?? 0}/{attempt.total_questions}
             </p>
-            <p className="text-[11px] text-[#71717A]">{ru.exam.correctLabel}</p>
+            <p className="text-[11px] text-[#64748B]">{ru.exam.correctLabel}</p>
           </div>
-          <div className="min-w-0 rounded-lg border border-[#E4E4E7] bg-[#FAFAFA] p-2.5 sm:p-3.5">
-            <p className="text-sm font-semibold text-[#111827] sm:text-base">
+          <div className="min-w-0 rounded-lg border border-[#E5E9F2] bg-[#F8FAFC] p-2.5 sm:p-3.5">
+            <p className="text-sm font-semibold text-[#0F172A] sm:text-base">
               {formatDuration(attempt.time_spent_sec)}
             </p>
-            <p className="text-[11px] text-[#71717A]">
+            <p className="text-[11px] text-[#64748B]">
               {ru.exam.timeSpentLabel}
             </p>
           </div>
@@ -170,8 +170,8 @@ export default async function AttemptReviewPage({
           href={`/attempts/${id}`}
           className={`ml-focus inline-flex min-h-10 items-center rounded-lg border px-3.5 py-1.5 font-medium transition ${
             !wrongOnly
-              ? "border-[#1A3270] bg-[#1A3270] text-white"
-              : "border-[#D4D4D8] bg-white text-[#52525B] hover:bg-[#F4F4F5]"
+              ? "border-[#1B3573] bg-[#1B3573] text-white"
+              : "border-[#CBD5E1] bg-white text-[#64748B] hover:bg-[#F1F5F9]"
           }`}
         >
           {ru.attempts.filterAll} ({items.length})
@@ -181,7 +181,7 @@ export default async function AttemptReviewPage({
           className={`ml-focus inline-flex min-h-10 items-center rounded-lg border px-3.5 py-1.5 font-medium transition ${
             wrongOnly
               ? "border-red-600 bg-red-600 text-white"
-              : "border-[#D4D4D8] bg-white text-[#52525B] hover:bg-[#F4F4F5]"
+              : "border-[#CBD5E1] bg-white text-[#64748B] hover:bg-[#F1F5F9]"
           }`}
         >
           {ru.attempts.filterWrongOnly} ({wrongItems.length})
@@ -190,7 +190,7 @@ export default async function AttemptReviewPage({
 
       <section className="space-y-4">
         {items.length === 0 ? (
-          <p className="rounded-xl border border-[#E4E4E7] bg-white p-6 text-center text-sm text-[#52525B]">
+          <p className="rounded-xl border border-[#E5E9F2] bg-white p-6 text-center text-sm text-[#64748B]">
             {ru.attempts.noItems}
           </p>
         ) : visibleItems.length === 0 ? (

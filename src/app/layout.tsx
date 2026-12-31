@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "katex/dist/katex.min.css";
+import { Snowfall } from "@/components/Snowfall";
 import { ru } from "@/lib/i18n/ru";
 import "./globals.css";
 
@@ -15,8 +16,9 @@ export default function RootLayout({
 }) {
   return (
     <html lang="ru">
-      <body className="min-h-screen bg-[#FAFAFA] text-[#09090B] antialiased selection:bg-[#EEF2FA] selection:text-[#1A3270]">
-        {children}
+      <body className="min-h-screen bg-[#F8FAFC] text-[#0F172A] antialiased selection:bg-[#EEF2FA] selection:text-[#1B3573]">
+        <Snowfall variant="subtle" />
+        <div className="relative z-10">{children}</div>
       </body>
     </html>
   );

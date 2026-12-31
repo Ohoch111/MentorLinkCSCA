@@ -1,12 +1,21 @@
 interface BrandLogoProps {
   compact?: boolean;
   subtitle?: string;
+  inverted?: boolean;
 }
 
-export function BrandLogo({ compact = false, subtitle }: BrandLogoProps) {
+export function BrandLogo({
+  compact = false,
+  subtitle,
+  inverted = false,
+}: BrandLogoProps) {
   if (compact) {
     return (
-      <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#EEF2FA] text-[#1A3270]">
+      <span
+        className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${
+          inverted ? "bg-white/15 text-white" : "bg-[#EEF2FA] text-[#1B3573]"
+        }`}
+      >
         <svg
           className="h-5 w-5"
           viewBox="0 0 48 48"
@@ -25,9 +34,9 @@ export function BrandLogo({ compact = false, subtitle }: BrandLogoProps) {
   }
 
   return (
-    <div className="inline-flex items-center gap-3">
+    <div className="inline-flex items-center gap-2.5">
       <svg
-        className="h-9 w-9 shrink-0 text-[#1A3270]"
+        className={`h-8 w-8 shrink-0 ${inverted ? "text-white" : "text-[#1B3573]"}`}
         viewBox="0 0 48 48"
         fill="none"
         stroke="currentColor"
@@ -40,11 +49,19 @@ export function BrandLogo({ compact = false, subtitle }: BrandLogoProps) {
         <circle cx="24" cy="24" r="4.5" fill="currentColor" stroke="none" />
       </svg>
       <div className="leading-none">
-        <div className="text-xl font-bold tracking-tight text-[#1A3270]">
+        <div
+          className={`text-lg font-bold tracking-tight ${
+            inverted ? "text-white" : "text-[#0F172A]"
+          }`}
+        >
           MentorLink
         </div>
         {subtitle && (
-          <div className="mt-0.5 text-xs font-medium text-[#71717A]">
+          <div
+            className={`mt-1 text-xs font-medium ${
+              inverted ? "text-white/75" : "text-[#64748B]"
+            }`}
+          >
             {subtitle}
           </div>
         )}

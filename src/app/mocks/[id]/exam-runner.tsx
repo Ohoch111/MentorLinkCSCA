@@ -293,7 +293,7 @@ export function ExamRunner({
 
   if (loading) {
     return (
-      <main className="mx-auto max-w-3xl px-4 py-12 text-center text-sm text-[#52525B]">
+      <main className="mx-auto max-w-3xl px-4 py-12 text-center text-sm text-[#64748B]">
         {ru.exam.loading}
       </main>
     );
@@ -328,9 +328,9 @@ export function ExamRunner({
   if (review) {
     return (
       <main className="mx-auto max-w-3xl space-y-6 px-4 py-6 sm:py-8">
-        <section className="ml-card space-y-4 rounded-xl p-4 sm:p-6">
+        <section className="ml-card space-y-4 rounded-2xl p-5 sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h1 className="min-w-0 break-words text-xl font-bold tracking-tight text-[#111827]">
+            <h1 className="min-w-0 break-words text-xl font-bold tracking-tight text-[#0F172A]">
               {mockTitle}
             </h1>
             <span
@@ -346,22 +346,22 @@ export function ExamRunner({
 
           <div className="grid grid-cols-3 gap-2 text-center sm:gap-3">
             <div className="min-w-0 rounded-lg border border-[#CBD6EC] bg-[#EEF2FA] p-2.5 sm:p-3.5">
-              <p className="text-lg font-bold text-[#1A3270] sm:text-2xl">
+              <p className="text-lg font-bold text-[#1B3573] sm:text-2xl">
                 {review.attempt.score ?? 0}%
               </p>
-              <p className="text-[11px] text-[#52525B]">{ru.approxScoreLabel}</p>
+              <p className="text-[11px] text-[#64748B]">{ru.approxScoreLabel}</p>
             </div>
-            <div className="min-w-0 rounded-lg border border-[#E4E4E7] bg-[#FAFAFA] p-2.5 sm:p-3.5">
-              <p className="text-lg font-bold text-[#111827] sm:text-2xl">
+            <div className="min-w-0 rounded-lg border border-[#E5E9F2] bg-[#F8FAFC] p-2.5 sm:p-3.5">
+              <p className="text-lg font-bold text-[#0F172A] sm:text-2xl">
                 {review.attempt.correct_count ?? 0}/{review.attempt.total_questions}
               </p>
-              <p className="text-[11px] text-[#71717A]">{ru.exam.correctLabel}</p>
+              <p className="text-[11px] text-[#64748B]">{ru.exam.correctLabel}</p>
             </div>
-            <div className="min-w-0 rounded-lg border border-[#E4E4E7] bg-[#FAFAFA] p-2.5 sm:p-3.5">
-              <p className="text-sm font-semibold text-[#111827] sm:text-base">
+            <div className="min-w-0 rounded-lg border border-[#E5E9F2] bg-[#F8FAFC] p-2.5 sm:p-3.5">
+              <p className="text-sm font-semibold text-[#0F172A] sm:text-base">
                 {formatDuration(review.attempt.time_spent_sec)}
               </p>
-              <p className="text-[11px] text-[#71717A]">{ru.exam.timeSpentLabel}</p>
+              <p className="text-[11px] text-[#64748B]">{ru.exam.timeSpentLabel}</p>
             </div>
           </div>
 
@@ -383,7 +383,7 @@ export function ExamRunner({
         </section>
 
         <section className="space-y-4">
-          <h2 className="text-lg font-semibold tracking-tight text-[#111827]">
+          <h2 className="text-lg font-semibold tracking-tight text-[#0F172A]">
             {ru.exam.reviewTitle}
           </h2>
           {review.items.map((item) => (
@@ -415,9 +415,9 @@ export function ExamRunner({
   const currentQuestion = questions[currentIndex];
   if (!currentQuestion || !attempt || !serverNow) {
     return (
-      <main className="mx-auto max-w-3xl space-y-4 px-4 py-12 text-center text-sm text-[#52525B]">
+      <main className="mx-auto max-w-3xl space-y-4 px-4 py-12 text-center text-sm text-[#64748B]">
         <p>{ru.exam.noQuestions}</p>
-        <Link href="/dashboard" className="font-medium text-[#1A3270] hover:underline">
+        <Link href="/dashboard" className="font-medium text-[#1B3573] hover:underline">
           {ru.exam.backToDashboard}
         </Link>
       </main>
@@ -437,8 +437,8 @@ export function ExamRunner({
       : ru.exam.saveStatusIdle;
 
   return (
-    <div className="min-h-screen bg-[#FAFAFA]">
-      <header className="sticky top-0 z-20 border-b border-[#E4E4E7] bg-white/95 backdrop-blur">
+    <div className="min-h-screen bg-[#F8FAFC]">
+      <header className="sticky top-0 z-20 border-b border-[#E5E9F2] bg-white/95 backdrop-blur">
         <div className="mx-auto flex max-w-3xl items-center justify-between gap-2 px-3 py-2.5 sm:px-4">
           <div className="flex min-w-0 items-center gap-2.5">
             <BrandLogo compact />
@@ -447,7 +447,7 @@ export function ExamRunner({
               serverNow={serverNow}
               onExpire={() => void handleSubmit()}
             />
-            <span className="shrink-0 font-mono text-sm font-semibold text-[#111827] tabular-nums">
+            <span className="shrink-0 font-mono text-sm font-semibold text-[#0F172A] tabular-nums">
               {currentIndex + 1} / {questions.length}
             </span>
           </div>
@@ -461,7 +461,7 @@ export function ExamRunner({
           </button>
         </div>
 
-        <div className="mx-auto flex max-w-3xl items-center justify-between gap-2 border-t border-[#F4F4F5] px-3 py-1.5 text-xs text-[#71717A] sm:px-4">
+        <div className="mx-auto flex max-w-3xl items-center justify-between gap-2 border-t border-[#F1F5F9] px-3 py-1.5 text-xs text-[#64748B] sm:px-4">
           <span className="truncate">{mockTitle}</span>
           <span
             className={`shrink-0 font-medium ${
@@ -469,7 +469,7 @@ export function ExamRunner({
                 ? "text-amber-700"
                 : saveStatus === "saved"
                 ? "text-emerald-700"
-                : "text-[#71717A]"
+                : "text-[#64748B]"
             }`}
           >
             {statusText}
@@ -485,16 +485,16 @@ export function ExamRunner({
         )}
 
         {gridOpen && (
-          <section className="ml-card space-y-3 rounded-xl p-4 sm:p-5">
+          <section className="ml-card space-y-3 rounded-2xl p-4 sm:p-5">
             <div className="flex items-center justify-between gap-2">
-              <h2 className="text-sm font-semibold text-[#111827]">
+              <h2 className="text-sm font-semibold text-[#0F172A]">
                 {ru.exam.gridTitle} ({ru.exam.answeredCount}: {answeredCount}/
                 {questions.length})
               </h2>
               <button
                 type="button"
                 onClick={() => setGridOpen(false)}
-                className="ml-focus rounded text-xs font-medium text-[#1A3270] hover:underline"
+                className="ml-focus rounded text-xs font-medium text-[#1B3573] hover:underline"
               >
                 {ru.exam.gridClose}
               </button>
@@ -514,10 +514,10 @@ export function ExamRunner({
                     }}
                     className={`ml-focus flex h-11 items-center justify-center rounded-lg border font-mono text-sm font-semibold transition ${
                       isCurrent
-                        ? "border-[#1A3270] bg-[#1A3270] text-white"
+                        ? "border-[#1B3573] bg-[#1B3573] text-white"
                         : isAnswered
                         ? "border-emerald-300 bg-emerald-50 text-emerald-800"
-                        : "border-[#E4E4E7] bg-white text-[#52525B] hover:bg-[#F4F4F5]"
+                        : "border-[#E5E9F2] bg-white text-[#64748B] hover:bg-[#F1F5F9]"
                     }`}
                   >
                     {idx + 1}

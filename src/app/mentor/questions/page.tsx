@@ -50,18 +50,18 @@ export default async function MentorQuestionsPage({ searchParams }: QuestionsPag
 
   return (
     <main className="mx-auto max-w-5xl space-y-6 px-4 py-6 sm:py-8">
-      <header className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E4E4E7] pb-4">
+      <header className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E9F2] pb-4">
         <div className="space-y-1">
-          <div className="flex flex-wrap items-center gap-2 text-sm text-[#71717A]">
-            <Link href="/mentor" className="ml-focus rounded font-medium text-[#1A3270] hover:underline">
+          <div className="flex flex-wrap items-center gap-2 text-sm text-[#64748B]">
+            <Link href="/mentor" className="ml-focus rounded font-medium text-[#1B3573] hover:underline">
               {ru.nav.mentorPanel}
             </Link>
             <span>/</span>
-            <Link href="/mentor/mocks" className="ml-focus rounded font-medium text-[#1A3270] hover:underline">
+            <Link href="/mentor/mocks" className="ml-focus rounded font-medium text-[#1B3573] hover:underline">
               {ru.nav.mocks}
             </Link>
           </div>
-          <h1 className="text-2xl font-bold tracking-tight text-[#111827]">{ru.questions.title}</h1>
+          <h1 className="text-2xl font-bold tracking-tight text-[#0F172A]">{ru.questions.title}</h1>
         </div>
         <Link
           href="/mentor/questions/new"
@@ -85,7 +85,7 @@ export default async function MentorQuestionsPage({ searchParams }: QuestionsPag
       />
 
       {questions.length === 0 ? (
-        <p className="rounded-xl border border-[#E4E4E7] bg-white p-6 text-center text-sm text-[#52525B]">
+        <p className="rounded-xl border border-[#E5E9F2] bg-white p-6 text-center text-sm text-[#64748B]">
           {ru.questions.empty}
         </p>
       ) : (
@@ -101,26 +101,26 @@ export default async function MentorQuestionsPage({ searchParams }: QuestionsPag
               >
                 <div className="min-w-0 flex-1 space-y-2">
                   <div className="flex flex-wrap items-center gap-2 text-xs">
-                    <span className="rounded-md border border-[#E4E4E7] bg-[#F4F4F5] px-2 py-0.5 font-medium text-[#111827]">
+                    <span className="rounded-md border border-[#E5E9F2] bg-[#F1F5F9] px-2 py-0.5 font-medium text-[#0F172A]">
                       {ru.subjects[q.subject]}
                     </span>
-                    <span className="max-w-full break-words rounded-md border border-[#E4E4E7] px-2 py-0.5 text-[#52525B]">
+                    <span className="max-w-full break-words rounded-md border border-[#E5E9F2] px-2 py-0.5 text-[#64748B]">
                       {q.topic}
                     </span>
-                    <span className="rounded-md border border-[#E4E4E7] px-2 py-0.5 text-[#52525B]">
+                    <span className="rounded-md border border-[#E5E9F2] px-2 py-0.5 text-[#64748B]">
                       {ru.difficulty[q.difficulty]}
                     </span>
                     <span
                       className={`rounded-md border px-2 py-0.5 font-medium ${
                         isMine
-                          ? "border-[#CBD6EC] bg-[#EEF2FA] text-[#1A3270]"
-                          : "border-[#E4E4E7] bg-[#F4F4F5] text-[#52525B]"
+                          ? "border-[#CBD6EC] bg-[#EEF2FA] text-[#1B3573]"
+                          : "border-[#E5E9F2] bg-[#F1F5F9] text-[#64748B]"
                       }`}
                     >
                       {isMine ? ru.questions.mineBadge : ru.questions.otherAuthorBadge}
                     </span>
                   </div>
-                  <div className="line-clamp-3 text-[15px] leading-relaxed text-[#111827]">
+                  <div className="line-clamp-3 text-[15px] leading-relaxed text-[#0F172A]">
                     <MathText text={q.prompt_en} />
                   </div>
                 </div>

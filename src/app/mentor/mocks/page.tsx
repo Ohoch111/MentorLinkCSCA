@@ -27,18 +27,18 @@ export default async function MentorMocksPage({
 
   return (
     <main className="mx-auto max-w-5xl space-y-6 px-4 py-6 sm:py-8">
-      <header className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E4E4E7] pb-4">
+      <header className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E9F2] pb-4">
         <div className="space-y-1">
-          <div className="flex flex-wrap items-center gap-2 text-sm text-[#71717A]">
-            <Link href="/mentor" className="ml-focus rounded font-medium text-[#1A3270] hover:underline">
+          <div className="flex flex-wrap items-center gap-2 text-sm text-[#64748B]">
+            <Link href="/mentor" className="ml-focus rounded font-medium text-[#1B3573] hover:underline">
               {ru.nav.mentorPanel}
             </Link>
             <span>/</span>
-            <Link href="/mentor/questions" className="ml-focus rounded font-medium text-[#1A3270] hover:underline">
+            <Link href="/mentor/questions" className="ml-focus rounded font-medium text-[#1B3573] hover:underline">
               {ru.nav.questions}
             </Link>
           </div>
-          <h1 className="text-2xl font-bold tracking-tight text-[#111827]">{ru.mocks.title}</h1>
+          <h1 className="text-2xl font-bold tracking-tight text-[#0F172A]">{ru.mocks.title}</h1>
         </div>
         <Link
           href="/mentor/mocks/new"
@@ -55,7 +55,7 @@ export default async function MentorMocksPage({
       )}
 
       {mocks.length === 0 ? (
-        <p className="rounded-xl border border-[#E4E4E7] bg-white p-6 text-center text-sm text-[#52525B]">
+        <p className="rounded-xl border border-[#E5E9F2] bg-white p-6 text-center text-sm text-[#64748B]">
           {ru.mocks.empty}
         </p>
       ) : (
@@ -71,25 +71,25 @@ export default async function MentorMocksPage({
               >
                 <div className="min-w-0 space-y-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    <h2 className="break-words text-base font-semibold text-[#111827]">
+                    <h2 className="break-words text-base font-semibold text-[#0F172A]">
                       {mock.title}
                     </h2>
                     <span
                       className={`rounded-md border px-2 py-0.5 text-xs font-medium ${
                         mock.is_published
                           ? "border-emerald-200 bg-emerald-50 text-emerald-700"
-                          : "border-[#E4E4E7] bg-[#F4F4F5] text-[#52525B]"
+                          : "border-[#E5E9F2] bg-[#F1F5F9] text-[#64748B]"
                       }`}
                     >
                       {mock.is_published
                         ? ru.mocks.publishedBadge
                         : ru.mocks.draftBadge}
                     </span>
-                    <span className="rounded-md border border-[#CBD6EC] bg-[#EEF2FA] px-2 py-0.5 text-xs font-medium text-[#1A3270]">
+                    <span className="rounded-md border border-[#CBD6EC] bg-[#EEF2FA] px-2 py-0.5 text-xs font-medium text-[#1B3573]">
                       {isMine ? ru.mocks.mineBadge : ru.mocks.otherAuthorBadge}
                     </span>
                   </div>
-                  <p className="text-sm text-[#52525B]">
+                  <p className="text-sm text-[#64748B]">
                     {ru.subjects[mock.subject]} · {mock.question_count}{" "}
                     {ru.mocks.questionCountSuffix} · {mock.duration_minutes}{" "}
                     {ru.mocks.minutesSuffix}

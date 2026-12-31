@@ -14,7 +14,7 @@ export function JoinForm() {
       <div>
         <label
           htmlFor="code"
-          className="mb-1.5 block text-sm font-medium text-[#111827]"
+          className="mb-1.5 block text-sm font-medium text-[#0F172A]"
         >
           {ru.join.codeLabel}
         </label>
@@ -24,7 +24,7 @@ export function JoinForm() {
           type="text"
           required
           placeholder={ru.join.codePlaceholder}
-          className="ml-input w-full rounded-lg border border-[#D4D4D8] bg-white px-3.5 py-2.5 font-mono text-sm uppercase tracking-wider text-[#111827] placeholder:text-[#A1A1AA]"
+          className="ml-input w-full rounded-lg border border-[#CBD5E1] bg-white px-3.5 py-2.5 font-mono text-sm uppercase tracking-wider text-[#0F172A] placeholder:text-[#94A3B8]"
         />
       </div>
 

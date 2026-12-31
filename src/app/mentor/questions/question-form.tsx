@@ -164,7 +164,7 @@ export function QuestionForm({ initial, userId }: QuestionFormProps) {
 
   return (
     <div className="grid gap-6 lg:grid-cols-2">
-      <form onSubmit={handleSubmit} className="ml-card min-w-0 space-y-4 rounded-xl p-4 sm:p-5">
+      <form onSubmit={handleSubmit} className="ml-card min-w-0 space-y-4 rounded-2xl p-4 sm:p-5">
         {error && (
           <p className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">
             {error}
@@ -173,7 +173,7 @@ export function QuestionForm({ initial, userId }: QuestionFormProps) {
 
         <div className="grid gap-3 sm:grid-cols-2">
           <label className="block space-y-1.5 text-sm">
-            <span className="font-medium text-[#111827]">{ru.questions.subjectLabel}</span>
+            <span className="font-medium text-[#0F172A]">{ru.questions.subjectLabel}</span>
             <select
               value={subject}
               onChange={(e) => {
@@ -183,7 +183,7 @@ export function QuestionForm({ initial, userId }: QuestionFormProps) {
                   setTopic("");
                 }
               }}
-              className="ml-input w-full rounded-lg border border-[#D4D4D8] bg-white px-3 py-2 text-sm text-[#111827]"
+              className="ml-input w-full rounded-lg border border-[#CBD5E1] bg-white px-3 py-2 text-sm text-[#0F172A]"
             >
               <option value="math">{ru.subjects.math}</option>
               <option value="physics">{ru.subjects.physics}</option>
@@ -191,11 +191,11 @@ export function QuestionForm({ initial, userId }: QuestionFormProps) {
           </label>
 
           <label className="block space-y-1.5 text-sm">
-            <span className="font-medium text-[#111827]">{ru.questions.difficultyLabel}</span>
+            <span className="font-medium text-[#0F172A]">{ru.questions.difficultyLabel}</span>
             <select
               value={difficulty}
               onChange={(e) => setDifficulty(e.target.value as DifficultyType)}
-              className="ml-input w-full rounded-lg border border-[#D4D4D8] bg-white px-3 py-2 text-sm text-[#111827]"
+              className="ml-input w-full rounded-lg border border-[#CBD5E1] bg-white px-3 py-2 text-sm text-[#0F172A]"
             >
               <option value="easy">{ru.difficulty.easy}</option>
               <option value="medium">{ru.difficulty.medium}</option>
@@ -205,12 +205,12 @@ export function QuestionForm({ initial, userId }: QuestionFormProps) {
         </div>
 
         <label className="block space-y-1.5 text-sm">
-          <span className="font-medium text-[#111827]">{ru.questions.topicLabel}</span>
+          <span className="font-medium text-[#0F172A]">{ru.questions.topicLabel}</span>
           <select
             required
             value={topic}
             onChange={(e) => setTopic(e.target.value)}
-            className="ml-input w-full rounded-lg border border-[#D4D4D8] bg-white px-3 py-2 text-sm text-[#111827]"
+            className="ml-input w-full rounded-lg border border-[#CBD5E1] bg-white px-3 py-2 text-sm text-[#0F172A]"
           >
             <option value="">{ru.questions.topicSelectPlaceholder}</option>
             {topic && !knownTopics.includes(topic) && (
@@ -229,28 +229,28 @@ export function QuestionForm({ initial, userId }: QuestionFormProps) {
         </label>
 
         <label className="block space-y-1.5 text-sm">
-          <span className="font-medium text-[#111827]">{ru.questions.promptLabel}</span>
+          <span className="font-medium text-[#0F172A]">{ru.questions.promptLabel}</span>
           <textarea
             required
             rows={4}
             value={prompt}
             onChange={(e) => setPrompt(e.target.value)}
             placeholder={ru.questions.promptPlaceholder}
-            className="ml-input w-full rounded-lg border border-[#D4D4D8] bg-white px-3 py-2 font-mono text-sm text-[#111827] placeholder:text-[#A1A1AA]"
+            className="ml-input w-full rounded-lg border border-[#CBD5E1] bg-white px-3 py-2 font-mono text-sm text-[#0F172A] placeholder:text-[#94A3B8]"
           />
         </label>
 
         <div className="space-y-1.5 text-sm">
-          <span className="font-medium text-[#111827]">{ru.questions.imageLabel}</span>
+          <span className="font-medium text-[#0F172A]">{ru.questions.imageLabel}</span>
           <input
             type="file"
             accept="image/png,image/jpeg,image/webp"
             disabled={uploading}
             onChange={handleImageChange}
-            className="block w-full text-sm text-[#52525B] file:mr-3 file:rounded-lg file:border file:border-[#D4D4D8] file:bg-white file:px-3 file:py-1.5 file:text-sm file:font-medium file:text-[#111827] hover:file:bg-[#F4F4F5]"
+            className="block w-full text-sm text-[#64748B] file:mr-3 file:rounded-lg file:border file:border-[#CBD5E1] file:bg-white file:px-3 file:py-1.5 file:text-sm file:font-medium file:text-[#0F172A] hover:file:bg-[#F1F5F9]"
           />
-          <p className="text-xs text-[#71717A]">{ru.questions.imageHint}</p>
-          {uploading && <p className="text-xs text-[#1A3270]">{ru.questions.imageUploading}</p>}
+          <p className="text-xs text-[#64748B]">{ru.questions.imageHint}</p>
+          {uploading && <p className="text-xs text-[#1B3573]">{ru.questions.imageUploading}</p>}
           {imageUrl && (
             <button
               type="button"
@@ -265,25 +265,25 @@ export function QuestionForm({ initial, userId }: QuestionFormProps) {
         <div className="space-y-2">
           {OPTION_KEYS.map((key) => (
             <label key={key} className="flex items-center gap-2 text-sm">
-              <span className="w-6 shrink-0 font-mono font-semibold text-[#1A3270]">{key}</span>
+              <span className="w-6 shrink-0 font-mono font-semibold text-[#1B3573]">{key}</span>
               <input
                 type="text"
                 required
                 value={optionsMap[key]}
                 onChange={(e) => optionSetters[key](e.target.value)}
                 placeholder={`${ru.questions.optionLabel} ${key}`}
-                className="ml-input w-full rounded-lg border border-[#D4D4D8] bg-white px-3 py-2 font-mono text-sm text-[#111827] placeholder:text-[#A1A1AA]"
+                className="ml-input w-full rounded-lg border border-[#CBD5E1] bg-white px-3 py-2 font-mono text-sm text-[#0F172A] placeholder:text-[#94A3B8]"
               />
             </label>
           ))}
         </div>
 
         <label className="block space-y-1.5 text-sm">
-          <span className="font-medium text-[#111827]">{ru.questions.correctOptionLabel}</span>
+          <span className="font-medium text-[#0F172A]">{ru.questions.correctOptionLabel}</span>
           <select
             value={correctOption}
             onChange={(e) => setCorrectOption(e.target.value as OptionKey)}
-            className="ml-input w-full rounded-lg border border-[#D4D4D8] bg-white px-3 py-2 text-sm text-[#111827]"
+            className="ml-input w-full rounded-lg border border-[#CBD5E1] bg-white px-3 py-2 text-sm text-[#0F172A]"
           >
             {OPTION_KEYS.map((key) => (
               <option key={key} value={key}>
@@ -294,13 +294,13 @@ export function QuestionForm({ initial, userId }: QuestionFormProps) {
         </label>
 
         <label className="block space-y-1.5 text-sm">
-          <span className="font-medium text-[#111827]">{ru.questions.explanationLabel}</span>
+          <span className="font-medium text-[#0F172A]">{ru.questions.explanationLabel}</span>
           <textarea
             rows={3}
             value={explanation}
             onChange={(e) => setExplanation(e.target.value)}
             placeholder={ru.questions.explanationPlaceholder}
-            className="ml-input w-full rounded-lg border border-[#D4D4D8] bg-white px-3 py-2 font-mono text-sm text-[#111827] placeholder:text-[#A1A1AA]"
+            className="ml-input w-full rounded-lg border border-[#CBD5E1] bg-white px-3 py-2 font-mono text-sm text-[#0F172A] placeholder:text-[#94A3B8]"
           />
         </label>
 
@@ -322,7 +322,7 @@ export function QuestionForm({ initial, userId }: QuestionFormProps) {
       </form>
 
       <aside className="min-w-0 space-y-2 lg:sticky lg:top-6 lg:self-start">
-        <h2 className="text-sm font-semibold text-[#52525B]">
+        <h2 className="text-sm font-semibold text-[#64748B]">
           {ru.questions.previewTitle}
         </h2>
         <QuestionCard
